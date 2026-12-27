@@ -1,0 +1,46 @@
+# Plano do Croki
+
+Aprovado pelo dono em 27/12/2026.
+
+## Tecnologia
+
+- TypeScript com Next.js, na Vercel em São Paulo (`gru1`).
+- Neon em São Paulo (`aws-sa-east-1`), com Drizzle. As mudanças de tabela ficam em `src/banco/migracoes`.
+- Better Auth com OAuth 2.1. Fotos no Vercel Blob.
+- Uma definição única de cada ferramenta gera o MCP e o OpenAPI.
+- Dois conectores: **Croki** (comprar, sem cadastro) e **Croki Loja** (vender, com login, em `/mcp/loja`).
+
+## Ferramentas
+
+| | Vendedora | Cliente |
+|---|---|---|
+| Leitura | `ver_loja`, `listar_produtos`, `listar_pedidos`, `ver_pedido`, `resumo_vendas`, `ver_assinatura` | `buscar_lojas`, `ver_cardapio`, `ver_pedido`, `ver_recibo` |
+| Escrita | `criar_loja` (rascunho), `editar_loja`, `abrir_fechar_loja`, `criar_produto`, `editar_produto`, `mudar_preco`, `marcar_esgotado`, `arquivar_produto`, `enviar_foto`, `atualizar_andamento` | `orcar_pedido` |
+| Sensível | `publicar_loja`, `cancelar_pedido`, `reembolsar_pedido` | `confirmar_e_pagar`, `cancelar_pedido`, `pedir_reembolso`, `falar_com_a_loja` |
+
+Conectar a conta de recebimento e excluir a loja ficam só na página segura.
+
+## Pagamento
+
+- **Vendas: Mercado Pago.** Cada loja conecta a própria conta e recebe direto. O Croki não cobra comissão.
+- **Mensalidade: Asaas**, separada das vendas.
+- Cartão por agente (Stripe Link, Visa, Mastercard): preparado, sem anunciar, até funcionar no Brasil.
+- Orçado (vale 15 minutos) → pendente (Pix copia e cola na conversa) → confirmado (só após o Mercado Pago confirmar) → recibo. Falhou ou cancelado: dizer se houve cobrança. Pix pago fora do prazo é devolvido.
+- Cada orçamento gera no máximo um pedido e uma cobrança.
+- Conferir tarifas e regras nas contas reais antes de programar esta parte.
+
+## Etapas
+
+- [x] 1. Base: projeto, tabelas de acesso e de loja, login, autorização de IA. Falta criar o banco no Neon e publicar.
+- [ ] 2. Primeiro contato com o Muse: loja de demonstração e 3 ferramentas. Descobrir como ele envia fotos, faz login e mostra o Pix.
+- [ ] 3. Vendedora completa: ferramentas e tela no celular.
+- [ ] 4. Vitrine: página da loja, `llms.txt` e OpenAPI.
+- [ ] 5. Compra de teste no Muse, sem cobrança real (tabelas de venda entram aqui).
+- [ ] 6. Pix real: compra pequena e reembolso.
+- [ ] 7. Envio à Meta: conta de teste, documentação, Termos e Privacidade revisados.
+
+## Antes de abrir ao público
+
+- Recuperação de senha e confirmação de e-mail (falta serviço de envio).
+- Exportação de dados e canal de atendimento da LGPD.
+- Revisão dos textos por advogado, incluindo endereço de quem vende e arrependimento em comida.

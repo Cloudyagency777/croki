@@ -6,7 +6,14 @@ O Croki é separado da Pipa: repositório próprio e banco próprio (Neon). Não
 
 ## Situação atual
 
-**Fase de plano. Não escrever código do app até o dono aprovar o plano.** Quando ele aprovar, atualizar esta seção e guardar o plano aprovado em `docs/PLANO.md`.
+Plano aprovado em 27/12/2026: `docs/PLANO.md`, que também marca em que etapa estamos. Mudança de rumo no plano pede aprovação do dono.
+
+## Como rodar
+
+- Copiar `.env.exemplo` para `.env.local`, depois `npm install`, `npm run banco:migrar` e `npm run dev`.
+- Antes de salvar: `npm run tipos`, `npm test` (usa o banco local `croki_teste`, que é apagado a cada vez) e `npm run build`.
+- Mudou `src/login/index.ts`: `npm run banco:login`. Mudou tabela: `npm run banco:gerar`.
+- Um acesso já dado a uma IA só vence em 1 hora. Por isso todo conector confere `permissoesAtuais` a cada chamada.
 
 ## Ideia central
 
@@ -63,7 +70,7 @@ Também exigido pela documentação, termos e políticas do Muse:
 - Dinheiro é guardado em centavos, como número inteiro, com a moeda (`BRL`).
 - O valor cobrado é sempre calculado no servidor. Preço enviado pela IA é ignorado.
 
-- Intermediador: **em aberto, aguardando aprovação do dono.** O código conversa com ele por uma camada própria, para poder trocar ou somar outro (Asaas, Mercado Pago, Stripe) sem mexer no resto.
+- Intermediador: vendas pelo **Mercado Pago** (na conta da própria loja, sem comissão) e mensalidade pelo **Asaas**, separada. O código conversa com ele por uma camada própria, para poder trocar ou somar outro (Asaas, Mercado Pago, Stripe) sem mexer no resto.
 
 ## Lei brasileira
 

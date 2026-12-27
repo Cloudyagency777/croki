@@ -1,0 +1,42 @@
+{
+  "name": "croki",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "tipos": "tsc --noEmit",
+    "test": "vitest run",
+    "banco:gerar": "drizzle-kit generate",
+    "banco:migrar": "drizzle-kit migrate",
+    "banco:login": "npx auth@1.7.32 generate --config src/login/index.ts --output src/banco/tabelas-login.ts --yes"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.32",
+    "@better-auth/oauth-provider": "^1.7.32",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
+    "better-auth": "^1.7.32",
+    "drizzle-orm": "^0.45.4",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "jose": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
