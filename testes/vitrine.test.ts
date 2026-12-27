@@ -40,7 +40,7 @@ let bolo: typeof produtos.$inferSelect;
 let arquivado: typeof produtos.$inferSelect;
 
 beforeAll(async () => {
-  ana = await novaLoja("doces-da-ana", { fazEntrega: true, taxaEntregaCentavos: 500, bairro: "Mooca" });
+  ana = await novaLoja("bolos-da-ana", { fazEntrega: true, taxaEntregaCentavos: 500, bairro: "Mooca" });
   bolo = await novoProduto(ana.id, { ordem: 1 });
   await banco.insert(variacoes).values([
     { produtoId: bolo.id, nome: "Fatia", precoCentavos: 900, disponivel: false },
@@ -72,8 +72,8 @@ describe("preço na vitrine", () => {
 describe("botão do WhatsApp", () => {
   it("só aparece quando a loja informou o número, e já diz qual é o produto", async () => {
     const link = /href="(https:\/\/wa\.me\/[^"]+)"/;
-    expect(await abrirLoja("doces-da-ana")).not.toMatch(link);
-    const semNumero = await abrirProduto(caminhoDoProduto("doces-da-ana", bolo));
+    expect(await abrirLoja("bolos-da-ana")).not.toMatch(link);
+    const semNumero = await abrirProduto(caminhoDoProduto("bolos-da-ana", bolo));
     expect(semNumero).not.toMatch(link);
     expect(semNumero).toContain("fale com a loja por onde você recebeu o link");
 
@@ -88,7 +88,7 @@ describe("botão do WhatsApp", () => {
 
 describe("página da loja", () => {
   it("mostra o essencial e nada da conta de quem é dono", async () => {
-    const html = await abrirLoja("doces-da-ana");
+    const html = await abrirLoja("bolos-da-ana");
     for (const texto of ["Aberta agora", "Mooca, São Paulo/SP", "Retirada ou entrega (taxa de R$ 5,00)", "a partir de", "R$ 40,00", "Pudim", "Esgotado", "ainda não dá para pedir"]) {
       expect(html).toContain(texto);
     }
@@ -100,7 +100,7 @@ describe("página da loja", () => {
   it("mudou no banco, mudou na próxima visita", async () => {
     await banco.update(produtos).set({ precoCentavos: 990, disponivel: true }).where(eq(produtos.nome, "Pudim"));
     await banco.update(lojas).set({ aberta: false }).where(eq(lojas.id, ana.id));
-    const html = await abrirLoja("doces-da-ana");
+    const html = await abrirLoja("bolos-da-ana");
     expect(html).toContain("R$ 9,90");
     expect(html).toContain("Fechada agora");
     expect(html).not.toContain("Esgotado");
@@ -125,7 +125,7 @@ describe("página da loja", () => {
   });
 
   it("letra maiúscula no link leva ao endereço certo", async () => {
-    await expect(abrirLoja("Doces-da-Ana")).rejects.toMatchObject(desvioPara("/doces-da-ana"));
+    await expect(abrirLoja("Bolos-da-Ana")).rejects.toMatchObject(desvioPara("/bolos-da-ana"));
   });
 
   it("fica fora dos buscadores", () => expect(doLayout.robots).toEqual({ index: false }));
@@ -143,7 +143,7 @@ describe("página do produto", () => {
   it("nome velho no link leva ao nome novo", async () => {
     const id = bolo.id.slice(0, 8);
     for (const parte of [`bolo-de-antes-${id}`, id, `Bolo-${id}`]) {
-      await expect(abrirProduto(`/doces-da-ana/${parte}`)).rejects.toMatchObject(desvioPara(`/doces-da-ana/bolo-${id}`));
+      await expect(abrirProduto(`/bolos-da-ana/${parte}`)).rejects.toMatchObject(desvioPara(`/bolos-da-ana/bolo-${id}`));
     }
   });
 
@@ -152,8 +152,8 @@ describe("página do produto", () => {
     const oculto = await novoProduto(rascunho.id);
     await novaLoja("outra-loja");
     for (const caminho of [
-      caminhoDoProduto("doces-da-ana", arquivado), caminhoDoProduto("outra-loja", bolo),
-      caminhoDoProduto("outro-rascunho", oculto), "/doces-da-ana/bolo", "/doces-da-ana/bolo-zzzzzzzz",
+      caminhoDoProduto("bolos-da-ana", arquivado), caminhoDoProduto("outra-loja", bolo),
+      caminhoDoProduto("outro-rascunho", oculto), "/bolos-da-ana/bolo", "/bolos-da-ana/bolo-zzzzzzzz",
     ]) await expect(abrirProduto(caminho)).rejects.toMatchObject(NAO_ACHOU);
   });
 
@@ -198,8 +198,8 @@ describe("prévia de link", () => {
     const caminho = await guardarFoto(ana.donoId, { para: "produto", produtoId: bolo.id }, laranja);
     const esperada = { url: RAIZ + caminho, width: 1200, height: 675 };
     // Loja sem capa e sem perfil: vale a foto do primeiro produto que tiver.
-    expect(imagem(await previaDaLoja({ params: Promise.resolve({ loja: "doces-da-ana" }) }))).toMatchObject(esperada);
-    expect(imagem(await previaDoProduto(doProduto(caminhoDoProduto("doces-da-ana", bolo))))).toMatchObject(esperada);
+    expect(imagem(await previaDaLoja({ params: Promise.resolve({ loja: "bolos-da-ana" }) }))).toMatchObject(esperada);
+    expect(imagem(await previaDoProduto(doProduto(caminhoDoProduto("bolos-da-ana", bolo))))).toMatchObject(esperada);
   });
 
   it("sem foto nenhuma usa a do Croki, e nunca mostra preço", async () => {
@@ -221,7 +221,7 @@ describe("prévia de link", () => {
 
 describe("dados para máquinas", () => {
   it("diz só o que é verdade", async () => {
-    const dados = paraMaquinas(await abrirProduto(caminhoDoProduto("doces-da-ana", bolo)));
+    const dados = paraMaquinas(await abrirProduto(caminhoDoProduto("bolos-da-ana", bolo)));
     expect(dados.offers.map((o: any) => [o.name, o.price, o.availability.split("/").pop()])).toEqual([
       ["Fatia", "9.00", "OutOfStock"], ["Grande", "70.00", "InStock"], ["Pequeno", "40.00", "InStock"],
     ]);

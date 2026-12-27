@@ -7,54 +7,87 @@
   --borda: #8a776d;
   --milho: #ffc92a;
   --erro: #b3261e;
+  --largura: 72rem;
+  --canto: .75rem;
+  --traco: 3px;
+  /* O limite do fim vale para quem aumenta a letra do celular: título já grande não precisa dobrar. */
+  --titulo: min(clamp(1.9rem, 8vw, 3rem), 12vw);
+  --cartaz: min(clamp(2.5rem, 11.5vw, 6rem), 15vw);
+  --lado: min(1.25rem, 6.25vw);
+  /* Margem que alinha tudo com o logo, em qualquer tela. */
+  --margem: max(var(--lado), (100% - var(--largura)) / 2 + var(--lado));
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--papel); color: var(--tinta);
   font: 400 1.0625rem/1.5 system-ui, sans-serif;
-  -webkit-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%; overflow-wrap: break-word;
 }
-main { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+main { max-width: 34rem; margin: 0 auto; padding: 1.5rem var(--lado) 4rem; }
 h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.08; letter-spacing: -.025em; font-weight: 750; margin: 1.5rem 0 1rem; text-wrap: balance; }
 h2 { font-size: 1.25rem; line-height: 1.25; margin: 2.25rem 0 .5rem; }
 p { margin: 0 0 1rem; }
 a { color: inherit; text-underline-offset: .2em; }
 .topo { background: var(--milho); }
-.topo > div { max-width: 34rem; margin: 0 auto; padding: .5rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
+.topo > div { padding: .5rem var(--margem); display: flex; justify-content: space-between; align-items: center; }
 .marca { display: flex; align-items: center; min-height: 3rem; font-weight: 800; font-size: 1.5rem; letter-spacing: -.05em; text-decoration: none; }
 .marca img { display: block; }
+.mascote { display: block; flex: none; overflow: hidden; aspect-ratio: 78 / 101; }
+.mascote img { display: block; width: calc(100% * 265.77 / 78); max-width: none; height: auto; }
+
+/* A assinatura do Croki: letra grande na faixa amarela e o mascote atendendo atrás de um balcão branco. */
+.cartaz { display: grid; grid-template-columns: 1fr auto; column-gap: .5rem; padding: .75rem var(--margem) 1.5rem; background: var(--milho); }
+.cartaz h1 { margin: 0; align-self: center; padding-block: .5rem 1rem; font-size: var(--cartaz); font-weight: 800; line-height: .95; letter-spacing: -.045em; }
+/* Título que traz um nome escrito por outra pessoa, de qualquer tamanho. */
+.cartaz .longo { font-size: var(--titulo); line-height: 1.05; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.cartaz > .mascote { align-self: end; width: min(6.25rem, 28vw); margin-bottom: calc(var(--traco) * -1); }
+.balcao { position: relative; grid-column: 1 / -1; min-width: 0; padding: var(--lado); background: #fff; border: var(--traco) solid var(--tinta); border-radius: 1rem; }
+.balcao .botao { max-width: 24rem; }
+.balcao > .recado { margin: 0; font-size: 1.25rem; line-height: 1.4; }
+/* Com formulário: título de um lado e, no computador, o balcão do outro. */
+.folha { grid-template-rows: auto 1fr; align-items: start; padding-bottom: 2.5rem; }
+main.folha { max-width: none; min-height: calc(100svh - 4rem); }
+.folha > div:first-child > p { margin: -.5rem 0 1rem; line-height: 1.35; }
+.folha > div:first-child:nth-last-child(2) { grid-column: 1 / -1; }
+.balcao > form > label:first-of-type { margin-top: 0; }
+.balcao > :last-child, .balcao fieldset { margin-bottom: 0; }
+.balcao .aviso + .formulario > label:first-of-type { margin-top: 1.1rem; }
+
 .apagado { color: var(--apagado); }
 .menor { font-size: .9375rem; }
+.junto { white-space: nowrap; }
 label { display: block; font-weight: 600; margin-top: 1.1rem; }
 input:not([type=checkbox]):not([type=radio]), select, textarea {
   width: 100%; margin-top: .35rem; padding: .8rem .9rem; font: inherit; color: inherit;
-  background: #fff; border: 1.5px solid var(--borda); border-radius: .5rem;
+  background: #fff; border: 2px solid var(--borda); border-radius: var(--canto);
 }
 input[type=checkbox], input[type=radio] { width: 1.35rem; height: 1.35rem; flex: none; margin: .1rem 0 0; accent-color: var(--tinta); }
 :focus-visible { outline: 3px solid #1d5fd1; outline-offset: 2px; }
 .opcao { display: flex; gap: .75rem; font-weight: 400; padding: .9rem 0; border-bottom: 1px solid var(--linha); margin: 0; }
 .opcao strong { display: block; }
+legend { padding: 0 .5rem 0 0; }
 fieldset { border: 0; border-top: 1px solid var(--linha); padding: 0; margin: 1.25rem 0; }
 .aceite { display: flex; gap: .75rem; font-weight: 400; }
 button, .botao {
   display: block; width: 100%; min-height: 3.25rem; padding: .8rem 1rem; margin-top: 1.25rem; font: inherit; font-weight: 700;
-  text-align: center; text-decoration: none; cursor: pointer; color: #fff; background: var(--tinta); border: 1.5px solid var(--tinta); border-radius: .5rem;
+  text-align: center; text-decoration: none; cursor: pointer; color: #fff; background: var(--tinta); border: 2px solid var(--tinta); border-radius: var(--canto);
 }
 button.leve, .botao.leve { color: var(--tinta); background: transparent; margin-top: .75rem; }
+@media (hover: hover) { .botao:hover { text-decoration: underline; } }
 button:disabled { opacity: .55; cursor: wait; }
 button.texto { width: auto; min-height: 2.75rem; margin: 0; padding: .4rem 0; background: none; border: 0; color: var(--tinta); text-decoration: underline; text-underline-offset: .2em; }
 .erro { color: var(--erro); font-weight: 600; margin: 1rem 0 0; }
 .aviso { border-left: 4px solid var(--milho); padding: .1rem 0 .1rem .9rem; }
 ul.linhas { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--linha); }
 ul.linhas li { padding: .9rem 0; border-bottom: 1px solid var(--linha); display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
-.rodape { max-width: 34rem; margin: 0 auto; padding: 1.25rem; border-top: 1px solid var(--linha); color: var(--apagado); font-size: .9375rem; }
-.rodape a { margin-right: 1rem; display: inline-block; padding: .35rem 0; }
+.rodape { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; padding: 1rem var(--margem) 1.5rem; border-top: 1px solid var(--linha); color: var(--apagado); font-size: .9375rem; }
+.rodape a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 /* Painel da vendedora */
 /* Some da tela, mas continua para leitor de tela e teclado. */
 .so-leitor { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-button.curto { width: auto; min-width: 6.25rem; min-height: 2.75rem; margin: 0; padding: .4rem .9rem; color: var(--tinta); background: #fff; }
+button.curto { width: auto; min-width: min(6.25rem, 100%); min-height: 2.75rem; margin: 0; padding: .4rem .9rem; color: var(--tinta); background: #fff; }
 .toque, .voltar { display: inline-block; padding: .6rem 0; }
 .voltar + h1 { margin-top: .5rem; }
 .dica { margin: .4rem 0 0; font-size: .9375rem; color: var(--apagado); }
@@ -76,26 +109,36 @@ form:not(:has([name=entrega]:checked)) .so-com-entrega { display: none; }
 .linha-opcao { display: grid; grid-template-columns: 1fr 7.25rem 2.75rem; gap: .5rem; align-items: end; margin-bottom: .35rem; }
 button.fechar { display: grid; place-items: center; width: 2.75rem; min-height: 3.25rem; margin: 0; padding: 0; color: var(--apagado); background: none; border: 0; }
 
-.loja-nome { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; }
+.loja-nome { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1rem 0; }
+.painel-topo > section button { max-width: 24rem; }
 .painel-topo > section + .loja-nome { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--linha); }
-.loja-nome > div { min-width: 0; }
-.loja-nome h1 { font-size: 1.6rem; margin: 0; overflow-wrap: anywhere; }
+.loja-nome > div { flex: 1 1 10rem; min-width: 0; }
+.loja-nome h1 { font-size: 2rem; font-weight: 800; letter-spacing: -.035em; margin: 0; overflow-wrap: anywhere; }
 .loja-nome p { margin: .15rem 0 0; }
-.loja-foto { flex: none; display: grid; grid-template: 100% / 100%; width: 4.5rem; height: 4.5rem; border-radius: 50%; overflow: hidden; background: var(--creme); }
+.loja-foto { flex: none; display: grid; grid-template: 100% / 100%; width: 5.5rem; height: 5.5rem; border-radius: 50%; overflow: hidden; background: var(--creme); }
 .loja-foto img, .produto-foto img, .foto-imagem img, .foto-parada img { width: 100%; height: 100%; object-fit: cover; }
 .sem-foto { place-items: center; text-align: center; font-size: .9375rem; line-height: 1.2; }
-.placa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1rem; background: var(--creme); border-radius: .5rem; }
+/* A situação da loja é o balcão do painel, com a placa de aberta ou fechada em cima. */
+.situacao { overflow: hidden; padding: 0 var(--lado) 1.25rem; border: var(--traco) solid var(--tinta); border-radius: 1rem; }
+.situacao > :last-child { margin-bottom: 0; }
+.placa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 calc(var(--lado) * -1) 1.25rem; padding: 1rem var(--lado); background: var(--creme); border-bottom: var(--traco) solid var(--tinta); }
 .placa.aberta { background: var(--milho); }
-.placa p { margin: 0; line-height: 1.35; }
-.placa strong { display: block; font-size: 1.25rem; }
-.situacao h2 { margin-top: 1.25rem; }
+.placa.fechada { color: var(--creme); background: var(--tinta); }
+.placa p { flex: 1 1 9rem; margin: 0; line-height: 1.35; }
+.placa strong { display: block; font-size: 1.5rem; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; }
+.situacao h2 { margin-top: 0; }
+.painel h2, .painel-lado h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; }
+.painel .situacao h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0; }
+main.painel-novo { max-width: none; padding: 0; }
+.painel-novo .painel-topo > section { padding: 0 var(--margem) 2rem; }
+.painel-novo .painel-lado { padding: 0 var(--margem) 3rem; }
 .situacao .endereco { margin-bottom: .25rem; }
-.lado-a-lado { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
+.lado-a-lado { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .75rem; margin-bottom: 1rem; }
 .lado-a-lado > button, .lado-a-lado > .botao { margin-top: 0; padding-inline: .5rem; }
 .conectar button { margin: 0 0 1rem; }
 .falta { margin: 0 0 1rem; padding-left: 1.2rem; }
 .publicar { margin-bottom: 1rem; }
-.publicar > summary { display: flex; justify-content: center; align-items: center; min-height: 3.25rem; margin-top: 1rem; font-weight: 700; color: #fff; background: var(--tinta); border-radius: .5rem; }
+.publicar > summary { display: flex; justify-content: center; align-items: center; min-height: 3.25rem; margin-top: 1rem; font-weight: 700; color: #fff; background: var(--tinta); border-radius: var(--canto); }
 .publicar > summary::-webkit-details-marker { display: none; }
 /* Aberto, o botão vira título, com a saída do lado. */
 .publicar[open] > summary { justify-content: space-between; margin-top: .5rem; font-size: 1.25rem; color: inherit; background: none; }
@@ -104,8 +147,8 @@ button.fechar { display: grid; place-items: center; width: 2.75rem; min-height: 
 .publicar li { margin-bottom: .4rem; }
 
 ul.produtos { list-style: none; margin: 1.5rem 0; padding: 0; }
-.produtos > li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .9rem; padding: .9rem 0; border-top: 1px solid var(--linha); scroll-margin-top: 1rem; }
-.produto-foto { display: grid; grid-template: 100% / 100%; width: 6.5rem; height: 6.5rem; border-radius: .5rem; overflow: hidden; background: var(--creme); }
+.produtos > li { display: grid; grid-template-columns: min(6.5rem, 33vw) minmax(0, 1fr); gap: .9rem; padding: .9rem 0; border-top: 1px solid var(--linha); scroll-margin-top: 1rem; }
+.produto-foto { display: grid; grid-template: 100% / 100%; align-self: start; aspect-ratio: 1; border-radius: var(--canto); overflow: hidden; background: var(--creme); }
 .produto-ver { display: block; min-height: 2.75rem; line-height: 1.4; overflow-wrap: anywhere; text-decoration: none; }
 .produto-ver > * { display: block; }
 .produto-ver strong { font-size: 1.125rem; line-height: 1.25; }
@@ -115,15 +158,15 @@ ul.produtos { list-style: none; margin: 1.5rem 0; padding: 0; }
 
 .foto-campo { margin: 0 0 1.25rem; }
 .foto-quadro { position: relative; display: block; margin: 0; cursor: pointer; }
-.foto-imagem, .foto-parada { position: relative; display: block; overflow: hidden; background: var(--creme); border-radius: .5rem; }
+.foto-imagem, .foto-parada { position: relative; display: block; overflow: hidden; background: var(--creme); border-radius: var(--canto); }
 .foto-parada { width: 10rem; aspect-ratio: 1; margin-bottom: 1rem; }
 .capa .foto-imagem { aspect-ratio: 2 / 1; }
 .foto-quadro.vazia .foto-imagem { aspect-ratio: auto; height: 9rem; }
-.foto-acao { position: absolute; right: .6rem; bottom: .6rem; display: grid; place-items: center; min-height: 2.75rem; padding: .4rem .9rem; font-weight: 700; background: #fff; border: 1.5px solid var(--tinta); border-radius: .5rem; }
+.foto-acao { position: absolute; right: .6rem; bottom: .6rem; display: grid; place-items: center; min-height: 2.75rem; padding: .4rem .9rem; font-weight: 700; background: #fff; border: 2px solid var(--tinta); border-radius: var(--canto); }
 .foto-quadro.vazia .foto-acao { inset: 0; margin: auto; width: max-content; height: 2.75rem; }
 .foto-quadro:has(:focus-visible) { outline: 3px solid #1d5fd1; outline-offset: 2px; }
 /* Produto e perfil: o corte quadrado e o redondo que o cliente vê, com o botão ao lado para não cobrir a foto. */
-.perfil .foto-quadro, .produto .foto-quadro:not(.vazia) { display: flex; align-items: center; gap: 1rem; }
+.perfil .foto-quadro, .produto .foto-quadro:not(.vazia) { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .produto .foto-quadro:not(.vazia) .foto-imagem { flex: none; width: 10rem; aspect-ratio: 1; }
 .perfil .foto-imagem, .perfil .vazia .foto-imagem { flex: none; width: 6rem; height: 6rem; border-radius: 50%; }
 .perfil .foto-acao, .perfil .vazia .foto-acao, .produto .foto-quadro:not(.vazia) .foto-acao { position: static; margin: 0; }
@@ -131,14 +174,25 @@ ul.produtos { list-style: none; margin: 1.5rem 0; padding: 0; }
 progress { width: 6rem; height: .6rem; accent-color: var(--tinta); vertical-align: middle; }
 
 @media (min-width: 60rem) {
+  .cartaz { padding-block: 0 2.25rem; }
+  .cartaz h1 { padding-block: 1.75rem 2.25rem; }
+  .cartaz > .mascote { width: 12.5rem; margin-right: 4.5rem; }
+  .folha { grid-template-columns: 1fr 28rem; gap: 0 4rem; padding-block: 1.5rem 4rem; }
+  .folha > div:first-child, .folha > div:first-child:nth-last-child(2) { grid-area: 1 / 1 / 3; align-self: center; }
+  .folha > div:first-child > p { margin-top: -1rem; font-size: 1.375rem; }
+  .folha > .mascote { grid-area: 1 / 2; width: 10rem; margin-right: 0; justify-self: center; }
+  .folha > .balcao { grid-area: 2 / 2; padding: 2rem; }
+  .painel-novo .painel-lado { display: grid; grid-template-columns: 1fr 28rem; gap: 0 4rem; }
+
   /* Só o painel com loja tem lista e lateral para pôr lado a lado. */
-  main.painel, body:has(main.painel) .topo > div, body:has(main.painel) .rodape { max-width: 62rem; }
+  main.painel { max-width: var(--largura); }
   /* Esquerda: nome e produtos. Direita: situação, IAs e conta. O aceite dos termos, quando existe, ocupa a primeira linha. */
   main.painel { display: grid; grid-template: auto auto auto 1fr / 1fr 21rem; gap: 0 3.5rem; align-items: start; }
   .painel .painel-topo { display: contents; }
   .painel-topo > section { grid-area: 1 / 1 / auto / -1; }
   .painel .loja-nome { grid-area: 2 / 1; }
   .painel .situacao { grid-area: 2 / 2 / span 2; margin-top: 1rem; }
+  .painel-produtos > .botao { display: inline-block; width: auto; padding-inline: 2rem; }
   .painel-produtos { grid-area: 3 / 1 / span 2; }
   .painel-lado { grid-area: 4 / 2; }
 }

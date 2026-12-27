@@ -25,7 +25,7 @@ export default async function Painel() {
   const pessoa = await pessoaLogada();
   const [loja, ias] = await Promise.all([lojaDoDono(pessoa.id), listarIAs(pessoa.id)]);
   return (
-    <main className={loja ? "painel" : undefined}>
+    <main className={loja ? "painel" : "painel-novo"}>
       <div className="painel-topo">
         <AceiteDosTermos />
         {loja ? <Cabecalho loja={loja} /> : <MontarLoja />}
@@ -50,12 +50,16 @@ export default async function Painel() {
 
 function MontarLoja() {
   return (
-    <>
-      <h1>Monte sua loja</h1>
-      <p>Comece pelo básico. Só você vê a loja até a hora de publicar, e quase tudo dá para mudar depois.</p>
-      <p className="aviso">Por enquanto a loja mostra seu cardápio. Vender pelo Croki ainda não está disponível.</p>
-      <CriarLoja ufs={UFS} />
-    </>
+    <div className="cartaz folha">
+      <div>
+        <h1>Monte sua loja</h1>
+        <p>Comece pelo básico. Só você vê a loja até a hora de publicar, e quase tudo dá para mudar depois.</p>
+      </div>
+      <div className="balcao">
+        <p className="aviso">Por enquanto a loja mostra seu cardápio. Vender pelo Croki ainda não está disponível.</p>
+        <CriarLoja ufs={UFS} />
+      </div>
+    </div>
   );
 }
 
@@ -86,7 +90,7 @@ function NoAr({ loja }: { loja: LojaComProdutos }) {
   const link = enderecoCompleto(caminhoDaLoja(loja.apelido));
   return (
     <section className="situacao" aria-label="Situação da loja">
-      <div className={loja.aberta ? "placa aberta" : "placa"}>
+      <div className={loja.aberta ? "placa aberta" : "placa fechada"}>
         <p>
           <strong>{loja.aberta ? "Aberta" : "Fechada"}</strong>
           {loja.aberta ? "Os clientes veem que você está atendendo." : "Os clientes veem o cardápio e o aviso de fechada."}

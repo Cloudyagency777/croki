@@ -1,0 +1,119 @@
+/* Início e busca. A ideia: a caixa de busca é o balcão e o mascote atende atrás dela. */
+.site { max-width: none; padding: 0; }
+.site > section { padding-inline: var(--margem); }
+.site h1, .site h2, .site h3 { margin: 0; font-weight: 800; }
+
+.navegacao {
+  position: absolute; top: 0; right: var(--margem);
+  display: flex; align-items: center; gap: min(1.25rem, 5vw); height: 4rem; font-size: min(1em, 5.5vw); font-weight: 700;
+}
+.navegacao a { display: flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.navegacao a:hover { text-decoration: underline; }
+
+/* Busca */
+/* O fundo escuro aparece nos vãos e vira a linha que separa os campos. Com a letra aumentada, cada parte desce para a sua linha. */
+.busca { padding: 0; display: flex; flex-wrap: wrap; gap: var(--traco); overflow: hidden; background: var(--tinta); }
+.campo { flex: 999 1 9rem; margin: 0; padding: .6rem 1rem .1rem; background: #fff; font-size: .9375rem; line-height: 1.2; }
+.campo input[name], .campo select[name] {
+  display: block; width: 100%; height: 2.75rem; margin: 0; padding: 0; font-size: 1.25rem; font-weight: 600;
+  background: transparent; border: 0; border-radius: 0; outline: 0;
+}
+/* O navegador já recua o texto da lista. */
+.campo select[name] { margin-left: -.25rem; font-size: 1.0625rem; }
+.campo:focus-within { box-shadow: inset 0 0 0 3px #1d5fd1; }
+.campo ::placeholder { color: var(--apagado); font-weight: 400; opacity: 1; }
+.cidade { order: 1; flex-basis: 100%; }
+.busca button { flex: 1 0 auto; width: auto; margin: 0; padding: 0 1.25rem; border: 0; border-radius: 0; }
+.busca button:focus-visible { outline-offset: -6px; outline-color: var(--milho); }
+
+.atalhos { grid-column: 1 / -1; min-width: 0; display: flex; gap: .75rem; list-style: none; margin: 1.25rem calc(var(--lado) * -1) 0; padding: 0 var(--lado) .25rem; overflow-x: auto; scrollbar-width: none; }
+.atalhos li { flex: none; }
+.atalhos a { display: grid; justify-items: center; min-height: 2.75rem; text-decoration: none; }
+.atalhos img { width: 6rem; height: 6rem; object-fit: cover; border: 4px solid var(--creme); border-radius: 1.25rem; }
+.atalhos span { padding: .3rem .7rem; font-weight: 700; font-size: .9375rem; line-height: 1.2; white-space: nowrap; color: var(--creme); background: var(--tinta); border-radius: .6rem; }
+.atalhos img + span { margin-top: -1rem; border: 3px solid var(--creme); }
+
+/* Lojas */
+.secao { padding-block: 2.25rem 3rem; }
+:is(.secao, .nada) :is(h1, h2) { font-size: var(--titulo); line-height: 1.05; letter-spacing: -.035em; }
+.secao > p { max-width: 38rem; margin: .5rem 0 0; }
+.lista { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.loja { position: relative; padding-bottom: 1.75rem; margin-bottom: 1.75rem; border-bottom: var(--traco) solid var(--tinta); }
+.loja:last-child { padding-bottom: 0; margin-bottom: 0; border: 0; }
+.frente { position: relative; margin-inline: calc(var(--lado) * -1); }
+.frente > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--creme); }
+.frente > strong { position: absolute; left: var(--lado); bottom: -1.1rem; padding: .25rem .75rem; border: 3px solid #fff; border-radius: .75rem; }
+.aberta { background: var(--milho); }
+.fechada { color: var(--creme); background: var(--tinta); }
+.exemplo { background: var(--creme); }
+.letreiro { display: grid; align-items: center; min-height: 9rem; padding: 1.5rem var(--lado) 2rem; background: var(--creme); }
+.dados { padding-top: 1.6rem; }
+.dados p { margin: .15rem 0 0; color: var(--apagado); }
+.loja h3 { font-size: 1.75rem; line-height: 1.05; letter-spacing: -.03em; }
+.letreiro h3 { font-size: 2.25rem; }
+.loja h3 a { text-decoration: none; outline: 0; }
+.loja h3 a::after { content: ""; position: absolute; inset: 0; }
+.loja h3 a:focus-visible::after { outline: 3px solid #1d5fd1; outline-offset: 2px; }
+.dados .demonstracao { margin-top: .5rem; font-weight: 700; color: var(--tinta); }
+.produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(3.75rem, (100% - 1.5rem) / 3 - .1px), 1fr)); gap: .75rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+/* Um toque na foto, no nome ou no preço abre o produto. No resto da linha, abre a loja. */
+.produtos li { position: relative; z-index: 1; font-size: .9375rem; line-height: 1.25; }
+/* Sem foto, o nome e o preço viram a etiqueta, no lugar do quadro. */
+.produtos li:not(:has(img)) { align-self: start; aspect-ratio: 1; padding: .6rem .7rem; background: var(--creme); border-radius: var(--canto); }
+.produtos img { display: block; width: 100%; height: auto; aspect-ratio: 1; margin-bottom: .4rem; object-fit: cover; background: var(--creme); border-radius: var(--canto); }
+.produtos a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-decoration: none; outline: 0; }
+.produtos a::after { content: ""; position: absolute; inset: 0; }
+.produtos a:focus-visible::after { outline: 3px solid #1d5fd1; outline-offset: 2px; }
+.produtos span { font-weight: 750; }
+.produtos small { display: block; font-size: .875rem; font-weight: 400; }
+.esgotado img { filter: grayscale(1); opacity: .5; }
+.secao > .todas { max-width: 24rem; margin-top: 2.5rem; }
+
+/* Busca sem resultado */
+.site .nada { padding-block: 0 3rem; }
+.nada > :global(.mascote) { grid-column: 1 / -1; justify-self: center; width: 8.5rem; }
+.nada h1 { padding: 0 0 .75rem; }
+
+/* Para quem vende */
+.vender { padding-block: 3rem; color: var(--creme); background: var(--tinta); }
+.vender :focus-visible { outline-color: var(--milho); }
+.vender h2 { font-size: var(--cartaz); line-height: .95; letter-spacing: -.045em; color: var(--milho); }
+.vender h3 { margin: 2.5rem 0 .9rem; font-size: 1.5rem; line-height: 1.1; letter-spacing: -.03em; }
+.vender p { margin: 0; }
+.vender .abre { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.4; }
+.vender .link { margin-bottom: .9rem; padding: .8rem 1rem; font-size: 1.125rem; line-height: 1.3; color: var(--tinta); background: var(--creme); border-radius: var(--canto); }
+.vender .link b { display: inline-block; }
+.conversa { display: grid; gap: .5rem; margin: 0 0 1rem; }
+.conversa p { justify-self: end; max-width: 85%; padding: .6rem 1rem; color: var(--tinta); background: var(--milho); border-radius: 1.1rem 1.1rem .25rem 1.1rem; }
+.conversa p:nth-of-type(even) { justify-self: start; background: var(--creme); border-radius: 1.1rem 1.1rem 1.1rem .25rem; }
+.conversa figcaption { font-size: .9375rem; }
+.comecar :global(.botao) { margin: 2.5rem 0 1rem; color: var(--tinta); background: var(--milho); border-color: var(--milho); }
+
+@media (hover: hover) {
+  .loja h3 a:hover, .produtos a:hover, .atalhos a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+}
+
+@media (min-width: 60rem) {
+  .campo { padding: .9rem 1.5rem .3rem; }
+  .campo input[name] { font-size: 1.5rem; }
+  .busca:first-child { margin-top: .5rem; }
+  .cidade { order: 0; flex: 0 1 18rem; }
+  .busca button { padding: 0 3rem; font-size: 1.25rem; }
+  .atalhos { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1rem; margin: 1.75rem 0 0; padding: 0; overflow: visible; }
+  .atalhos img { width: 100%; height: auto; aspect-ratio: 1; }
+  .secao { padding-block: 3rem 4rem; }
+  .loja { display: grid; grid-template-columns: 21rem 1fr 27rem; gap: 2rem; padding-bottom: 2rem; margin-bottom: 2rem; }
+  .frente { min-height: 13rem; margin: 0; }
+  .frente > img { position: absolute; inset: 0; height: 100%; border-radius: var(--canto); }
+  .letreiro { padding-inline: 1.5rem; border-radius: var(--canto); }
+  .dados { padding-top: 0; }
+  .loja .dados h3 { margin-bottom: .6rem; font-size: 2.125rem; }
+  .produtos { grid-template-columns: repeat(3, 1fr); align-content: start; gap: 1rem; margin: 0; }
+  .site .nada { padding-block: .5rem 4rem; }
+  .nada > :global(.mascote) { justify-self: start; width: 11rem; margin-left: 3rem; }
+  .nada > :global(.balcao) { padding: 2rem 2.5rem 2.5rem; }
+  .vender { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6rem; padding-block: 4.5rem 5rem; }
+  .vender h2 { grid-column: 1 / -1; margin-bottom: 1.25rem; }
+  .vender .conversando { grid-area: 2 / 2 / span 2; }
+  .vender .conversando h3 { margin-top: 1.25rem; }
+}

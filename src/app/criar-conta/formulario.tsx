@@ -38,7 +38,7 @@ export function FormularioCriarConta() {
         <input name="senha" type="password" autoComplete="new-password" minLength={10} maxLength={128} required />
       </label>
       <p className="apagado menor" style={{ marginTop: ".5rem" }}>
-        Guarde bem a senha: ainda não temos recuperação por e-mail.
+        Guarde bem a senha: ainda não temos recuperação por <span className="junto">e-mail</span>.
       </p>
       <label className="aceite">
         <input type="checkbox" required />

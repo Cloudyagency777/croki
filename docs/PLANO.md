@@ -42,7 +42,7 @@ Conectar a conta de recebimento e excluir a loja ficam só na página segura.
 - [ ] 3. Vendedora completa: ferramentas e tela no celular.
   - No ar desde 27/12/2026: 12 ferramentas em `/mcp/loja` e as telas do painel. Falta testar no Muse: criar loja, produto e foto pela conversa.
 - [ ] 4. Vitrine: página da loja, `llms.txt` e OpenAPI.
-  - No ar desde 27/12/2026: página da loja e do produto, com prévia de link. Faltam página inicial com busca, `llms.txt` e OpenAPI.
+  - No ar desde 27/12/2026: página da loja e do produto, com prévia de link. Página inicial com busca de lojas e visual do site (`docs/VISUAL.md`). Faltam `llms.txt` e OpenAPI.
 - [ ] 5. Compra de teste no Muse, sem cobrança real (tabelas de venda entram aqui).
 - [ ] 6. Pix real: compra pequena e reembolso.
 - [ ] 7. Envio à Meta: conta de teste, documentação, Termos e Privacidade revisados.

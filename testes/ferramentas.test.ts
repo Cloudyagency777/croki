@@ -115,6 +115,11 @@ describe("busca e cardápio", () => {
     expect((await chamar(c, "buscar_lojas", { texto: "_" })).dados.lojas).toEqual([]);
   });
 
+  it("caractere nulo no texto não vira erro", async () => {
+    expect((await chamar(c, "buscar_lojas", { texto: "xyz\0" })).dados.lojas).toEqual([]);
+    expect((await chamar(c, "ver_cardapio", { loja: "abc\0def" })).texto).toContain("Não achei");
+  });
+
   it("nunca mostra loja em rascunho ou suspensa, nem produto arquivado", async () => {
     const todas = (await chamar(c, "buscar_lojas")).dados.lojas.map((l: any) => l.loja);
     expect(todas).toEqual(["doces-da-ana", DEMO]);

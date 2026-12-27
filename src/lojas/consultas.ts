@@ -9,14 +9,16 @@ export const LIMITE_BUSCA = 20;
 
 const ACENTOS = "áàâãäéèêëíìîïóòôõöúùûüç";
 const SEM_ACENTOS = "aaaaaeeeeiiiiooooouuuuc";
-const simples = (texto: string) => texto.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+/** O Postgres recusa o caractere nulo: sem isto, um texto estranho viraria erro em vez de "não achei". */
+const semNulo = (texto: string) => texto.replaceAll("\0", "");
+const simples = (texto: string) => semNulo(texto).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 const coluna = (c: PgColumn) => sql`translate(lower(coalesce(${c}, '')), ${ACENTOS}, ${SEM_ACENTOS})`;
 const contem = (c: PgColumn, texto: string) => sql`strpos(${coluna(c)}, ${simples(texto)}) > 0`;
 
 /** Só lojas publicadas. Loja em rascunho ou suspensa nunca aparece para o cliente. */
 export async function buscarLojas(filtro: { texto?: string; cidade?: string; uf?: string }) {
   const condicoes: (SQL | undefined)[] = [eq(lojas.situacao, "publicada")];
-  if (filtro.uf) condicoes.push(eq(lojas.uf, filtro.uf));
+  if (filtro.uf) condicoes.push(eq(lojas.uf, semNulo(filtro.uf)));
   if (filtro.cidade) condicoes.push(sql`${coluna(lojas.cidade)} = ${simples(filtro.cidade)}`);
   if (filtro.texto) {
     condicoes.push(sql`(${contem(lojas.nome, filtro.texto)} or ${contem(lojas.descricao, filtro.texto)} or exists (
@@ -48,7 +50,7 @@ async function comProdutos(achadas: (typeof lojas.$inferSelect)[], arquivados = 
 export type LojaComProdutos = Awaited<ReturnType<typeof comProdutos>>[number];
 
 export async function verCardapio(apelido: string): Promise<LojaComProdutos | undefined> {
-  const achadas = await banco.select().from(lojas).where(and(eq(lojas.apelido, apelido), eq(lojas.situacao, "publicada")));
+  const achadas = await banco.select().from(lojas).where(and(eq(lojas.apelido, semNulo(apelido)), eq(lojas.situacao, "publicada")));
   return (await comProdutos(achadas))[0];
 }
 

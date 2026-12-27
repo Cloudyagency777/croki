@@ -27,29 +27,31 @@ export default async function Autorizar({ searchParams }: PageProps<"/autorizar"
 
   if (!ia || ia.desativada || !destino || permissoes.length === 0) {
     return (
-      <main>
-        <h1>Esse pedido não é válido</h1>
-        <p>Nenhum acesso foi dado. Volte para a sua IA e peça a conexão de novo.</p>
+      <main className="cartaz folha">
+        <div><h1 className="longo">Esse pedido não é válido</h1></div>
+        <div className="balcao"><p>Nenhum acesso foi dado. Volte para a sua IA e peça a conexão de novo.</p></div>
       </main>
     );
   }
 
   return (
-    <main>
-      <h1>{ia.nome || "Uma IA"} quer acesso à sua loja</h1>
-      <p>
-        Depois de decidir, você volta para <strong>{destino}</strong>. O nome acima foi informado por quem fez o pedido.
-        Se você não reconhece esse endereço, não autorize.
-      </p>
-      <p>
-        {pedidas.includes(CONTINUAR)
-          ? "A conexão continua valendo, mesmo se você sair do Croki, até você tirar o acesso no painel. Também acaba se a IA ficar um ano sem usar."
-          : `Essa IA não pediu para continuar conectada: o acesso acaba em ${HORAS_DE_ACESSO} horas. Dá para tirar antes, no painel.`}
-      </p>
-      <FormularioAutorizar permissoes={permissoes} />
-      <p className="apagado menor" style={{ marginTop: "1rem" }}>
-        Você entrou como {sessao.user.email}. Sua senha não é enviada para a IA.
-      </p>
+    <main className="cartaz folha">
+      <div><h1 className="longo">{ia.nome || "Uma IA"} quer acesso à sua loja</h1></div>
+      <div className="balcao">
+        <p>
+          Depois de decidir, você volta para <strong>{destino}</strong>. O nome acima foi informado por quem fez o pedido.
+          Se você não reconhece esse endereço, não autorize.
+        </p>
+        <p>
+          {pedidas.includes(CONTINUAR)
+            ? "A conexão continua valendo, mesmo se você sair do Croki, até você tirar o acesso no painel. Também acaba se a IA ficar um ano sem usar."
+            : `Essa IA não pediu para continuar conectada: o acesso acaba em ${HORAS_DE_ACESSO} horas. Dá para tirar antes, no painel.`}
+        </p>
+        <FormularioAutorizar permissoes={permissoes} />
+        <p className="apagado menor" style={{ marginTop: "1rem" }}>
+          Você entrou como {sessao.user.email}. Sua senha não é enviada para a IA.
+        </p>
+      </div>
     </main>
   );
 }
