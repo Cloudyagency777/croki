@@ -14,7 +14,8 @@
     "test": "vitest run",
     "banco:gerar": "drizzle-kit generate",
     "banco:migrar": "drizzle-kit migrate",
-    "banco:login": "npx auth@1.7.32 generate --config src/login/index.ts --output src/banco/tabelas-login.ts --yes"
+    "banco:login": "npx auth@1.7.32 generate --config src/login/index.ts --output src/banco/tabelas-login.ts --yes",
+    "publicar": "npm run banco:migrar && npm run build"
   },
   "dependencies": {
     "@better-auth/cimd": "^1.7.32",

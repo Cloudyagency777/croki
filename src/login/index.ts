@@ -42,7 +42,7 @@ export const auth = betterAuth({
       },
     },
   },
-  // No banco, porque na Vercel cada chamada pode cair numa máquina diferente.
+  // No banco, para a contagem valer mesmo com mais de um processo ou depois de reiniciar.
   rateLimit: { enabled: process.env.NODE_ENV === "production", storage: "database" },
   disabledPaths: ["/token"],
   plugins: [

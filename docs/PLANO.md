@@ -4,9 +4,9 @@ Aprovado pelo dono em 27/12/2026.
 
 ## Tecnologia
 
-- TypeScript com Next.js, na Vercel em São Paulo (`gru1`).
-- Neon em São Paulo (`aws-sa-east-1`), com Drizzle. As mudanças de tabela ficam em `src/banco/migracoes`.
-- Better Auth com OAuth 2.1. Fotos no Vercel Blob.
+- TypeScript com Next.js, como aplicativo Node.js no Hostinger (plano Business). Trocado da Vercel a pedido do dono em 27/12/2026.
+- Neon em São Paulo (`aws-sa-east-1`): banco `croki`, dentro do projeto `neon-violet-cloud`, que o dono reservou só para o Croki. Com Drizzle. As mudanças de tabela ficam em `src/banco/migracoes`.
+- Better Auth com OAuth 2.1. Onde guardar as fotos: em aberto, decidir antes da etapa 3.
 - Uma definição única de cada ferramenta gera o MCP e o OpenAPI.
 - Dois conectores: **Croki** (comprar, sem cadastro) e **Croki Loja** (vender, com login, em `/mcp/loja`).
 
@@ -31,7 +31,7 @@ Conectar a conta de recebimento e excluir a loja ficam só na página segura.
 
 ## Etapas
 
-- [x] 1. Base: projeto, tabelas de acesso e de loja, login, autorização de IA. Falta criar o banco no Neon e publicar.
+- [x] 1. Base: projeto, tabelas de acesso e de loja, login, autorização de IA. Banco criado. Falta publicar no Hostinger, o que também cria as tabelas.
 - [ ] 2. Primeiro contato com o Muse: loja de demonstração e 3 ferramentas. Descobrir como ele envia fotos, faz login e mostra o Pix.
 - [ ] 3. Vendedora completa: ferramentas e tela no celular.
 - [ ] 4. Vitrine: página da loja, `llms.txt` e OpenAPI.

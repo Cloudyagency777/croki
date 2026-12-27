@@ -12,6 +12,7 @@ Plano aprovado em 27/12/2026: `docs/PLANO.md`, que também marca em que etapa es
 
 - Copiar `.env.exemplo` para `.env.local`, depois `npm install`, `npm run banco:migrar` e `npm run dev`.
 - Antes de salvar: `npm run tipos`, `npm test` (usa o banco local `croki_teste`, que é apagado a cada vez) e `npm run build`.
+- No Hostinger o comando de build é `npm run publicar`: cria ou atualiza as tabelas e depois compila.
 - Mudou `src/login/index.ts`: `npm run banco:login`. Mudou tabela: `npm run banco:gerar`.
 - Um acesso já dado a uma IA só vence em 1 hora. Por isso todo conector confere `permissoesAtuais` a cada chamada.
 
