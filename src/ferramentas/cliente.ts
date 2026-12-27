@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { buscarLojas, LIMITE_BUSCA, verCardapio } from "../lojas/consultas";
-import { ErroParaPessoa, ferramenta } from "./definir";
+import { ErroParaPessoa } from "../erros";
+import { ferramenta } from "./definir";
 import { formatoLoja, formatoProduto, mostrarLoja, mostrarProduto } from "./formatos";
 
 const definir = ferramenta<undefined>();

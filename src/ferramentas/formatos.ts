@@ -2,6 +2,7 @@ import { z } from "zod";
 import { ambiente } from "../ambiente";
 import type { lojas } from "../banco/tabelas";
 import type { LojaComProdutos } from "../lojas/consultas";
+import { emReais } from "../lojas/dinheiro";
 
 const NAO_INFORMADO = "não informado";
 
@@ -14,7 +15,7 @@ const dinheiro = z.object({
 export const reais = (centavos: number) => ({
   centavos,
   moeda: "BRL" as const,
-  texto: (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }).replace(/\s/g, " "),
+  texto: emReais(centavos),
 });
 
 /** Fotos ficam no próprio site. Endereço de fora só vale se for https. */

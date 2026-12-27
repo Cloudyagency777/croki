@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { lojasDoDono } from "../lojas/consultas";
+import { lojaDoDono } from "../lojas/consultas";
 import { ferramenta } from "./definir";
 import { formatoLoja, formatoProduto, mostrarLoja, mostrarProduto } from "./formatos";
 
@@ -24,7 +24,7 @@ export const ferramentasLoja = [
       })),
     }),
     async executar(_, { usuarioId }) {
-      const lojas = await lojasDoDono(usuarioId);
+      const lojas = [await lojaDoDono(usuarioId)].filter((l) => l !== undefined);
       return {
         lojas: lojas.map((l) => ({ ...mostrarLoja(l), situacao: l.situacao, produtos: l.produtos.map(mostrarProduto) })),
       };

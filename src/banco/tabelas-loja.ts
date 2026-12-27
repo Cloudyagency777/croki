@@ -1,7 +1,8 @@
 import { sql } from "drizzle-orm";
-import { boolean, check, index, integer, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { boolean, check, customType, index, integer, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 import { user } from "./tabelas-login";
 
+const bytes = customType<{ data: Buffer }>({ dataType: () => "bytea" });
 const momento = (nome: string) => timestamp(nome, { withTimezone: true });
 
 export const situacaoLoja = pgEnum("situacao_loja", ["rascunho", "publicada", "suspensa"]);
@@ -31,7 +32,8 @@ export const lojas = pgTable(
     atualizadaEm: momento("atualizada_em").notNull().defaultNow().$onUpdate(() => new Date()),
   },
   (t) => [
-    index("lojas_dono_idx").on(t.donoId),
+    // Uma loja por conta.
+    uniqueIndex("lojas_dono_unica").on(t.donoId),
     index("lojas_cidade_idx").on(t.uf, t.cidade),
     check("lojas_apelido_valido", sql`${t.apelido} ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and length(${t.apelido}) between 3 and 40`),
     check("lojas_uf_valida", sql`${t.uf} ~ '^[A-Z]{2}$'`),
@@ -60,6 +62,8 @@ export const produtos = pgTable(
   },
   (t) => [
     index("produtos_loja_idx").on(t.lojaId, t.ordem),
+    // Se a IA repetir o pedido de criar, não nasce produto dobrado.
+    uniqueIndex("produtos_nome_unico").on(t.lojaId, sql`lower(${t.nome})`).where(sql`${t.arquivadoEm} is null`),
     check("produtos_preco_valido", sql`${t.precoCentavos} > 0`),
     check("produtos_moeda_valida", sql`${t.moeda} = 'BRL'`),
   ],
@@ -80,4 +84,16 @@ export const variacoes = pgTable(
     index("variacoes_produto_idx").on(t.produtoId, t.ordem),
     check("variacoes_preco_valido", sql`${t.precoCentavos} > 0`),
   ],
+);
+
+/** Fotos já reduzidas e sem dados do aparelho. O endereço público é /fotos/<id>.jpg */
+export const fotos = pgTable(
+  "fotos",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    lojaId: uuid("loja_id").notNull().references(() => lojas.id, { onDelete: "cascade" }),
+    dados: bytes("dados").notNull(),
+    criadaEm: momento("criada_em").notNull().defaultNow(),
+  },
+  (t) => [index("fotos_loja_idx").on(t.lojaId)],
 );

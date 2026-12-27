@@ -15,6 +15,13 @@
       "when": 1798394270943,
       "tag": "0001_loja_demonstracao",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798394997475,
+      "tag": "0002_montar_loja",
+      "breakpoints": true
     }
   ]
 }

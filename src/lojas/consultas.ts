@@ -1,7 +1,9 @@
 import { and, asc, eq, inArray, isNull, sql, type SQL } from "drizzle-orm";
 import type { PgColumn } from "drizzle-orm/pg-core";
+import { ambiente } from "../ambiente";
 import { banco } from "../banco";
-import { lojas, produtos, variacoes } from "../banco/tabelas";
+import { lojas, produtos, user, variacoes } from "../banco/tabelas";
+import { VERSAO_TERMOS } from "../legal";
 
 export const LIMITE_BUSCA = 20;
 
@@ -27,10 +29,10 @@ export async function buscarLojas(filtro: { texto?: string; cidade?: string; uf?
   return { lojas: achadas.slice(0, LIMITE_BUSCA), haMais: achadas.length > LIMITE_BUSCA };
 }
 
-async function comProdutos(achadas: (typeof lojas.$inferSelect)[]) {
+async function comProdutos(achadas: (typeof lojas.$inferSelect)[], arquivados = false) {
   if (!achadas.length) return [];
   const itens = await banco.select().from(produtos)
-    .where(and(inArray(produtos.lojaId, achadas.map((l) => l.id)), isNull(produtos.arquivadoEm)))
+    .where(and(inArray(produtos.lojaId, achadas.map((l) => l.id)), arquivados ? undefined : isNull(produtos.arquivadoEm)))
     .orderBy(asc(produtos.ordem), asc(produtos.nome));
   const opcoes = itens.length
     ? await banco.select().from(variacoes).where(inArray(variacoes.produtoId, itens.map((p) => p.id)))
@@ -50,7 +52,18 @@ export async function verCardapio(apelido: string): Promise<LojaComProdutos | un
   return (await comProdutos(achadas))[0];
 }
 
-/** Lojas de uma pessoa, em qualquer situação. O dono vem sempre do login, nunca do pedido da IA. */
-export async function lojasDoDono(donoId: string): Promise<LojaComProdutos[]> {
-  return comProdutos(await banco.select().from(lojas).where(eq(lojas.donoId, donoId)).orderBy(asc(lojas.criadaEm)));
+/** A loja da pessoa, em qualquer situação, com os produtos arquivados. O dono vem sempre do login, nunca do pedido da IA. */
+export async function lojaDoDono(donoId: string): Promise<LojaComProdutos | undefined> {
+  return (await comProdutos(await banco.select().from(lojas).where(eq(lojas.donoId, donoId)), true))[0];
+}
+
+/** O que ainda impede a loja de ir ao ar. Vazio: pode publicar. */
+export async function faltaParaPublicar(loja: LojaComProdutos): Promise<string[]> {
+  const [dono] = await banco.select({ termos: user.termosVersao }).from(user).where(eq(user.id, loja.donoId));
+  const falta: string[] = [];
+  if (loja.situacao === "suspensa") falta.push("A loja está suspensa pelo Croki.");
+  if (!loja.produtos.some((p) => !p.arquivadoEm)) falta.push("Cadastrar pelo menos um produto.");
+  if (!loja.fazRetirada && !loja.fazEntrega) falta.push("Escolher retirada, entrega ou as duas.");
+  if (dono?.termos !== VERSAO_TERMOS) falta.push(`Aceitar os Termos atuais no painel: ${ambiente.url}/painel`);
+  return falta;
 }

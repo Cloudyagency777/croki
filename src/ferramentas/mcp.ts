@@ -1,5 +1,6 @@
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
-import { ErroParaPessoa, type Ferramenta } from "./definir";
+import { ErroParaPessoa } from "../erros";
+import type { Ferramenta } from "./definir";
 
 /** Transforma as ferramentas num conector MCP. Atende a versão nova e a antiga do protocolo. */
 export function conector<C>(nome: string, titulo: string, ferramentas: Ferramenta<any, any, C>[]) {
