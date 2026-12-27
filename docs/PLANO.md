@@ -31,7 +31,7 @@ Conectar a conta de recebimento e excluir a loja ficam só na página segura.
 
 ## Etapas
 
-- [x] 1. Base: projeto, tabelas de acesso e de loja, login, autorização de IA. Banco criado. Falta publicar no Hostinger, o que também cria as tabelas.
+- [x] 1. Base: projeto, tabelas de acesso e de loja, login, autorização de IA. No ar em https://croki.cloudagency.com.br desde 27/12/2026.
 - [ ] 2. Primeiro contato com o Muse: loja de demonstração e 3 ferramentas. Descobrir como ele envia fotos, faz login e mostra o Pix.
 - [ ] 3. Vendedora completa: ferramentas e tela no celular.
 - [ ] 4. Vitrine: página da loja, `llms.txt` e OpenAPI.

@@ -41,7 +41,7 @@ export default async function Autorizar({ searchParams }: PageProps<"/autorizar"
         Se você não reconhece esse endereço, não autorize.
       </p>
       <FormularioAutorizar permissoes={permissoes} />
-      <p className="apagado menor">
+      <p className="apagado menor" style={{ marginTop: "1rem" }}>
         Você entrou como {sessao.user.email}. Sua senha não é enviada para a IA. Para tirar o acesso depois, abra o painel
         do Croki.
       </p>
