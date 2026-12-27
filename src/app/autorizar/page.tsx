@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { banco } from "@/banco";
 import { oauthClient } from "@/banco/tabelas";
 import { auth } from "@/login";
-import { ESCREVER, LER } from "@/login/permissoes";
+import { CONTINUAR, ESCREVER, HORAS_DE_ACESSO, LER } from "@/login/permissoes";
 import { FormularioAutorizar } from "./formulario";
 
 export const metadata: Metadata = { title: "Autorizar IA" };
@@ -21,7 +21,8 @@ export default async function Autorizar({ searchParams }: PageProps<"/autorizar"
     .select({ nome: oauthClient.name, desativada: oauthClient.disabled })
     .from(oauthClient)
     .where(eq(oauthClient.clientId, texto(pedido.client_id)));
-  const permissoes = texto(pedido.scope).split(" ").filter((p) => p === LER || p === ESCREVER);
+  const pedidas = texto(pedido.scope).split(" ");
+  const permissoes = pedidas.filter((p) => p === LER || p === ESCREVER);
   const destino = URL.canParse(texto(pedido.redirect_uri)) ? new URL(texto(pedido.redirect_uri)).host : "";
 
   if (!ia || ia.desativada || !destino || permissoes.length === 0) {
@@ -40,10 +41,14 @@ export default async function Autorizar({ searchParams }: PageProps<"/autorizar"
         Depois de decidir, você volta para <strong>{destino}</strong>. O nome acima foi informado por quem fez o pedido.
         Se você não reconhece esse endereço, não autorize.
       </p>
+      <p>
+        {pedidas.includes(CONTINUAR)
+          ? "A conexão continua valendo, mesmo se você sair do Croki, até você tirar o acesso no painel. Também acaba se a IA ficar um ano sem usar."
+          : `Essa IA não pediu para continuar conectada: o acesso acaba em ${HORAS_DE_ACESSO} horas. Dá para tirar antes, no painel.`}
+      </p>
       <FormularioAutorizar permissoes={permissoes} />
       <p className="apagado menor" style={{ marginTop: "1rem" }}>
-        Você entrou como {sessao.user.email}. Sua senha não é enviada para a IA. Para tirar o acesso depois, abra o painel
-        do Croki.
+        Você entrou como {sessao.user.email}. Sua senha não é enviada para a IA.
       </p>
     </main>
   );

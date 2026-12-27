@@ -1,0 +1,120 @@
+.vitrine {
+  --lado: 1.25rem;
+  --verde: #12653a;
+  max-width: none; padding: 0 0 2.5rem; overflow-wrap: anywhere;
+}
+.vitrine img { display: block; }
+.vitrine h1 { font-size: clamp(1.625rem, 7.5vw, 2.125rem); margin: 0; overflow-wrap: anywhere; }
+.vitrine p { margin: 0; }
+.texto { white-space: pre-line; }
+.aberta, .fechada { display: inline-flex; align-items: center; gap: .45rem; font-weight: 650; }
+.aberta { color: var(--verde); }
+.fechada { color: var(--apagado); }
+.aberta::before, .fechada::before { content: ""; flex: none; width: .65rem; height: .65rem; border-radius: 50%; border: 2px solid currentColor; }
+.aberta::before { background: currentColor; }
+.demonstracao { padding: .6rem var(--lado); background: var(--tinta); color: #fff; font-weight: 600; font-size: .9375rem; }
+
+/* Loja: capa e perfil */
+.capa img { width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; background: var(--linha); }
+.perfil { padding: 1rem var(--lado) 0; }
+.capa + .perfil { padding-top: .75rem; }
+.capa + .perfil .nome { align-items: flex-start; }
+.capa + .perfil .nome img { margin-top: -2.25rem; border: 3px solid var(--papel); }
+/* Com letra aumentada o nome desce para baixo da foto, em vez de se espremer ao lado. */
+.nome { display: flex; flex-wrap: wrap; gap: .5rem .875rem; align-items: center; }
+.nome img { flex: none; width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; background: var(--linha); }
+.nome > div { flex: 1 1 11rem; min-width: 0; }
+.nome p { margin-top: .3rem; }
+.perfil > .texto { margin-top: .75rem; }
+.sobre { margin-top: .5rem; }
+.sobre summary { padding: .65rem 0; font-weight: 600; cursor: pointer; }
+.dados { list-style: none; margin: .625rem 0 0; padding: 0; color: var(--apagado); font-size: .9375rem; }
+
+.titulo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
+.compartilhar {
+  display: inline-flex; align-items: center; gap: .45rem; width: auto; min-height: 2.75rem; margin: 0; padding: .3rem .8rem .3rem .65rem;
+  font-weight: 600; font-size: .9375rem; color: var(--tinta); background: transparent; border: 1.5px solid var(--linha); border-radius: .5rem;
+}
+.copiado { width: 100%; font-size: .9375rem; text-align: right; user-select: all; }
+
+/* Loja: cardápio */
+.cardapio { margin-top: 1rem; }
+.cardapio .titulo { padding: 0 var(--lado) .5rem; }
+.cardapio h2 { margin: 0; font-size: 1.375rem; letter-spacing: -.015em; }
+.pedido { color: var(--apagado); font-size: .9375rem; }
+.cardapio .pedido { padding: 0 var(--lado) .625rem; }
+.fila, .grandes { list-style: none; margin: 0; padding: 0; }
+.fila li, .grandes li { position: relative; }
+/* A foto fica ao lado do texto. Se a letra for aumentada e não couber, cada um ocupa a largura toda. */
+.fila li { display: flex; flex-wrap: wrap; border-top: 1px solid var(--linha); }
+.fila .foto { flex: 1 1 44%; }
+.fila .produto { flex: 999 1 9rem; }
+.fila li:last-child { border-bottom: 1px solid var(--linha); }
+.foto { position: relative; background: var(--linha); }
+.foto img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
+.produto { min-width: 0; padding: .875rem 1rem 1rem .875rem; }
+.fila li > .produto:only-child { padding-left: var(--lado); }
+.produto h3 { margin: 0; font-size: 1.125rem; line-height: 1.2; font-weight: 650; }
+/* O link cobre a linha toda, mas quem ouve a tela escuta só o nome do produto. */
+.produto a { text-decoration: none; outline: 0; }
+.produto a::after { content: ""; position: absolute; inset: 0; }
+.produto a:focus-visible::after { outline: 3px solid #1d5fd1; outline-offset: -3px; }
+.preco { font-size: 1.375rem; line-height: 1.2; font-weight: 750; letter-spacing: -.01em; }
+.preco span { display: block; font-size: .9375rem; font-weight: 400; letter-spacing: 0; }
+.produto .preco { margin-top: .35rem; }
+.resumo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--apagado); font-size: .9375rem; line-height: 1.35; }
+.produto .resumo { margin-top: .4rem; }
+.acabou { display: inline-block; margin-top: .4rem; padding: .1rem .55rem; background: var(--tinta); color: #fff; font-size: .9375rem; font-weight: 650; }
+.esgotado .preco { color: var(--apagado); font-weight: 600; }
+.esgotado img { opacity: .5; filter: grayscale(1); }
+.grandes img { aspect-ratio: 4 / 3; }
+.grandes .produto { padding: .875rem var(--lado) 1.75rem; }
+.grandes h3 { font-size: 1.375rem; }
+
+/* Produto */
+.voltar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 .75rem; padding: .25rem var(--lado) .25rem .5rem; }
+.voltar a { flex: 1 1 8rem; display: flex; align-items: center; gap: .35rem; min-width: 0; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+.voltar svg { flex: none; }
+.voltar a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.voltar strong { flex: none; font-size: .9375rem; }
+.ficha { padding: 1.125rem var(--lado) 0; }
+.ficha .preco { font-size: 1.75rem; }
+.ficha .titulo { margin-top: .4rem; }
+.ficha > .texto { margin-top: .875rem; }
+.ficha h2 { margin: 1.5rem 0 .25rem; font-size: 1.0625rem; }
+.ficha h2 + .texto { margin-top: 0; }
+.ficha > .pedido { margin-top: 1.25rem; padding: .1rem 0 .1rem .8rem; border-left: 4px solid var(--linha); }
+.opcoes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.opcoes li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--linha); }
+.opcoes li > :last-child { flex: none; font-weight: 700; }
+.cheio { display: block; min-height: 3.25rem; margin-top: 1.75rem; padding: .8rem 1rem; font-weight: 700; text-align: center; text-decoration: none; color: #fff; background: var(--tinta); border-radius: .5rem; }
+.leve { color: var(--tinta); background: transparent; border: 1.5px solid var(--tinta); }
+.chamar { display: flex; align-items: center; justify-content: center; gap: .6rem; margin-top: 1rem; }
+
+.vendedor { color: var(--apagado); font-size: .9375rem; }
+.loja > .vendedor { padding: 1.25rem var(--lado) 0; }
+.ficha > .vendedor { margin-top: 1.5rem; }
+.rodape { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; padding: .75rem 1.25rem 1.5rem; border-top: 1px solid var(--linha); color: var(--apagado); font-size: .9375rem; }
+.rodape a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; }
+.rodape a:last-child { text-decoration: none; }
+
+@media (min-width: 60rem) {
+  .vitrine { --lado: 2rem; max-width: 72rem; margin: 0 auto; }
+  .loja { display: grid; grid-template-columns: 22rem 1fr; align-items: start; }
+  .loja > .demonstracao, .loja > .capa, .loja > .vendedor { grid-column: 1 / -1; }
+  .capa img { aspect-ratio: 7 / 2; }
+  /* A faixa vai de ponta a ponta mesmo com a página centralizada. */
+  .demonstracao { border-image: linear-gradient(var(--tinta) 0 0) fill 0 / 0 / 0 100vmax; }
+  .perfil { position: sticky; top: 0; padding-top: 2rem; }
+  .nome { display: block; }
+  .nome img { width: 7rem; height: 7rem; margin-bottom: .875rem; }
+  .capa + .perfil .nome img { margin-top: -4.5rem; }
+  .cardapio { margin-top: 1.5rem; }
+  .fila .foto { flex-basis: 15rem; }
+  .grandes { max-width: 38rem; }
+  .produto { padding: 1.25rem 1.5rem; }
+  .fila h3 { font-size: 1.25rem; }
+  .detalhe { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .detalhe > .demonstracao, .voltar { grid-column: 1 / -1; }
+  .rodape { max-width: 72rem; margin: 0 auto; padding-inline: 2rem; }
+}

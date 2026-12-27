@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { emReais, PRECO_MAXIMO, PRECO_MINIMO } from "./dinheiro";
+import { lerWhatsapp } from "./whatsapp";
 
 // Formatos aceitos para mudar a loja. As ferramentas de IA e as telas usam estes mesmos.
 z.config(z.locales.pt());
@@ -11,8 +12,25 @@ export const UFS = [
 export const MAXIMO_PRODUTOS = 200;
 export const MAXIMO_OPCOES = 20;
 
+/** Número de cartão nunca pode ser gravado. Tamanho e começo por bandeira evitam barrar telefone e CNPJ. */
+export function temNumeroDeCartao(texto: string): boolean {
+  return (texto.match(/\d(?:[ .-]?\d){13,18}/g) ?? []).some((achado) => {
+    const digitos = achado.replace(/\D/g, "");
+    if (!/^(3[0689]\d{12}|3[47]\d{13}|[2-6]\d{15,18})$/.test(digitos)) return false;
+    const soma = [...digitos].reverse().reduce((total, d, i) => {
+      const n = Number(d) * (i % 2 ? 2 : 1);
+      return total + (n > 9 ? n - 9 : n);
+    }, 0);
+    return soma % 10 === 0;
+  });
+}
+const texto = (minimo: number, maximo: number) => z.string().trim().min(minimo).max(maximo)
+  .refine((t) => !temNumeroDeCartao(t), "Isso parece um número de cartão. O Croki não guarda cartão. Nada foi gravado.");
+const semPassarPeloCroki = (t: string) => !/(^|[^a-z0-9])croki([^a-z0-9]|$)/i.test(t);
+const AVISO_CROKI = "A palavra Croki não pode ser usada, para ninguém confundir sua loja com o app.";
+
 /** Texto que pode ficar em branco. Vazio apaga o que havia. */
-const livre = (maximo: number) => z.string().trim().max(maximo).transform((t) => t || null);
+const livre = (maximo: number) => texto(0, maximo).transform((t) => t || null);
 
 export const precoEmCentavos = z.number().int()
   .min(PRECO_MINIMO, `O preço mínimo é ${emReais(PRECO_MINIMO)}. O valor é em centavos: 800 é R$ 8,00.`)
@@ -20,9 +38,9 @@ export const precoEmCentavos = z.number().int()
   .describe("Preço em centavos. 800 é R$ 8,00");
 
 const camposLoja = {
-  nome: z.string().trim().min(2).max(60).describe("Nome da loja"),
+  nome: texto(2, 60).refine(semPassarPeloCroki, AVISO_CROKI).describe("Nome da loja"),
   descricao: livre(500).describe("Descrição curta. Vazio apaga"),
-  cidade: z.string().trim().min(2).max(80),
+  cidade: texto(2, 80),
   uf: z.string().trim().toUpperCase().pipe(z.enum(UFS)).describe("Sigla do estado, por exemplo: MG"),
   bairro: livre(80).describe("Só o bairro, sem rua nem número. Vazio apaga"),
   retirada: z.boolean().describe("A pessoa pode buscar o pedido"),
@@ -31,6 +49,8 @@ const camposLoja = {
 };
 
 const apelido = z.string().trim().toLowerCase().min(3).max(40).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use só letras sem acento, números e hífen.")
+  .refine(semPassarPeloCroki, AVISO_CROKI)
+  .refine((a) => !temNumeroDeCartao(a), "Escolha outro final para o link.")
   .describe("Final do link da loja, por exemplo: pipoca-da-ana");
 
 export const entradaCriarLoja = z.object({
@@ -44,14 +64,18 @@ export const entradaCriarLoja = z.object({
   entrega: camposLoja.entrega.optional(),
   taxa_entrega_centavos: camposLoja.taxa_entrega_centavos.optional(),
 });
-/** O apelido não muda depois de criado, para não quebrar links já divulgados. */
-export const entradaEditarLoja = z.object(camposLoja).partial();
+const whatsapp = z.string().trim().refine((t) => !t || lerWhatsapp(t), "Escreva o número com DDD, assim: (31) 99999-9999.")
+  .transform((t) => lerWhatsapp(t) ?? null)
+  .describe("Número com DDD, para o cliente chamar a loja. Fica público. Vazio apaga");
 
-const opcao = z.object({ nome: z.string().trim().min(1).max(60).describe("Por exemplo: Grande"), preco_centavos: precoEmCentavos });
+/** O apelido não muda depois de criado, para não quebrar links já divulgados. */
+export const entradaEditarLoja = z.object({ ...camposLoja, whatsapp }).partial();
+
+const opcao = z.object({ nome: texto(1, 60).describe("Por exemplo: Grande"), preco_centavos: precoEmCentavos });
 const opcoes = z.array(opcao).max(MAXIMO_OPCOES);
 
 const camposProduto = {
-  nome: z.string().trim().min(1).max(80).describe("Nome do produto"),
+  nome: texto(1, 80).describe("Nome do produto"),
   descricao: livre(500).describe("Vazio apaga"),
   ingredientes: livre(500).describe("Só o que a loja informou. Vazio apaga e mostra não informado"),
   alergenicos: livre(300).describe("Só o que a loja informou, por exemplo: contém leite. Vazio apaga e mostra não informado"),

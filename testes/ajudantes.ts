@@ -40,9 +40,13 @@ export function trocar(campos: Record<string, string>) {
   }));
 }
 
-/** Faz o caminho completo que uma IA faz e devolve o que ela recebe. */
-export async function conectar(cookie: string, permitidas: string, aceitar = true) {
-  const { dados: ia } = await registrarIA();
+export function renovar(clientId: string, chave: string, extra: Record<string, string> = {}) {
+  return trocar({ grant_type: "refresh_token", refresh_token: chave, client_id: clientId, resource: RECURSO_LOJA, ...extra });
+}
+
+/** Faz o caminho completo que uma IA faz e devolve o que ela recebe. Sem `iaConhecida`, é uma IA nova. */
+export async function conectar(cookie: string, permitidas: string, aceitar = true, iaConhecida?: { client_id: string }) {
+  const ia = iaConhecida ?? (await registrarIA()).dados;
   const verificador = randomBytes(32).toString("base64url");
   const pedido = new URLSearchParams({
     response_type: "code", client_id: ia.client_id, redirect_uri: RETORNO, state: "abc", resource: RECURSO_LOJA,

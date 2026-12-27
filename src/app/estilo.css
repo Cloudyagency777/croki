@@ -1,16 +1,18 @@
 :root {
   --papel: #fff;
-  --tinta: #17150f;
-  --apagado: #625d50;
-  --linha: #dcd8cc;
-  --milho: #ffc62b;
+  --creme: #f2e8cd;
+  --tinta: #210f0b;
+  --apagado: #6a554c;
+  --linha: #e0d6c8;
+  --borda: #8a776d;
+  --milho: #ffc92a;
   --erro: #b3261e;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--papel); color: var(--tinta);
-  font: 400 1.0625rem/1.5 "Bricolage Grotesque Variable", system-ui, sans-serif;
+  font: 400 1.0625rem/1.5 system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 main { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
@@ -19,14 +21,15 @@ h2 { font-size: 1.25rem; line-height: 1.25; margin: 2.25rem 0 .5rem; }
 p { margin: 0 0 1rem; }
 a { color: inherit; text-underline-offset: .2em; }
 .topo { background: var(--milho); }
-.topo > div { max-width: 34rem; margin: 0 auto; padding: .75rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
-.marca { font-weight: 800; font-size: 1.5rem; letter-spacing: -.05em; text-decoration: none; padding: .25rem 0; }
+.topo > div { max-width: 34rem; margin: 0 auto; padding: .5rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
+.marca { display: flex; align-items: center; min-height: 3rem; font-weight: 800; font-size: 1.5rem; letter-spacing: -.05em; text-decoration: none; }
+.marca img { display: block; }
 .apagado { color: var(--apagado); }
 .menor { font-size: .9375rem; }
 label { display: block; font-weight: 600; margin-top: 1.1rem; }
-input:not([type=checkbox]):not([type=radio]) {
+input:not([type=checkbox]):not([type=radio]), select, textarea {
   width: 100%; margin-top: .35rem; padding: .8rem .9rem; font: inherit; color: inherit;
-  background: #fff; border: 1.5px solid #8b8676; border-radius: .5rem;
+  background: #fff; border: 1.5px solid var(--borda); border-radius: .5rem;
 }
 input[type=checkbox], input[type=radio] { width: 1.35rem; height: 1.35rem; flex: none; margin: .1rem 0 0; accent-color: var(--tinta); }
 :focus-visible { outline: 3px solid #1d5fd1; outline-offset: 2px; }
@@ -47,3 +50,95 @@ ul.linhas { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(-
 ul.linhas li { padding: .9rem 0; border-bottom: 1px solid var(--linha); display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
 .rodape { max-width: 34rem; margin: 0 auto; padding: 1.25rem; border-top: 1px solid var(--linha); color: var(--apagado); font-size: .9375rem; }
 .rodape a { margin-right: 1rem; display: inline-block; padding: .35rem 0; }
+
+/* Painel da vendedora */
+/* Some da tela, mas continua para leitor de tela e teclado. */
+.so-leitor { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button.curto { width: auto; min-width: 6.25rem; min-height: 2.75rem; margin: 0; padding: .4rem .9rem; color: var(--tinta); background: #fff; }
+.toque, .voltar { display: inline-block; padding: .6rem 0; }
+.voltar + h1 { margin-top: .5rem; }
+.dica { margin: .4rem 0 0; font-size: .9375rem; color: var(--apagado); }
+.salvo { margin: .75rem 0 0; font-weight: 600; }
+.salvo:empty, .andamento:empty { display: none; }
+.endereco { font-weight: 600; overflow-wrap: anywhere; }
+summary { cursor: pointer; padding: .6rem 0; }
+textarea { display: block; resize: vertical; }
+.formulario :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { font-weight: 400; }
+.formulario legend { padding: 0 .75rem 0 0; font-weight: 600; }
+.formulario button.texto { text-align: left; }
+.cidade-uf { display: grid; grid-template-columns: 1fr 5.5rem; gap: .75rem; }
+select { height: 3.4rem; }
+form:not(:has([name=entrega]:checked)) .so-com-entrega { display: none; }
+.reais { position: relative; display: block; font-weight: 400; }
+.reais::before { content: "R$"; position: absolute; left: .9rem; bottom: .87rem; color: var(--apagado); }
+.reais > input:not([type=checkbox]):not([type=radio]) { padding-left: 2.6rem; }
+.opcoes { margin: 1.1rem 0 0; border: 0; }
+.linha-opcao { display: grid; grid-template-columns: 1fr 7.25rem 2.75rem; gap: .5rem; align-items: end; margin-bottom: .35rem; }
+button.fechar { display: grid; place-items: center; width: 2.75rem; min-height: 3.25rem; margin: 0; padding: 0; color: var(--apagado); background: none; border: 0; }
+
+.loja-nome { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; }
+.painel-topo > section + .loja-nome { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--linha); }
+.loja-nome > div { min-width: 0; }
+.loja-nome h1 { font-size: 1.6rem; margin: 0; overflow-wrap: anywhere; }
+.loja-nome p { margin: .15rem 0 0; }
+.loja-foto { flex: none; display: grid; grid-template: 100% / 100%; width: 4.5rem; height: 4.5rem; border-radius: 50%; overflow: hidden; background: var(--creme); }
+.loja-foto img, .produto-foto img, .foto-imagem img, .foto-parada img { width: 100%; height: 100%; object-fit: cover; }
+.sem-foto { place-items: center; text-align: center; font-size: .9375rem; line-height: 1.2; }
+.placa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1rem; background: var(--creme); border-radius: .5rem; }
+.placa.aberta { background: var(--milho); }
+.placa p { margin: 0; line-height: 1.35; }
+.placa strong { display: block; font-size: 1.25rem; }
+.situacao h2 { margin-top: 1.25rem; }
+.situacao .endereco { margin-bottom: .25rem; }
+.lado-a-lado { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
+.lado-a-lado > button, .lado-a-lado > .botao { margin-top: 0; padding-inline: .5rem; }
+.conectar button { margin: 0 0 1rem; }
+.falta { margin: 0 0 1rem; padding-left: 1.2rem; }
+.publicar { margin-bottom: 1rem; }
+.publicar > summary { display: flex; justify-content: center; align-items: center; min-height: 3.25rem; margin-top: 1rem; font-weight: 700; color: #fff; background: var(--tinta); border-radius: .5rem; }
+.publicar > summary::-webkit-details-marker { display: none; }
+/* Aberto, o botão vira título, com a saída do lado. */
+.publicar[open] > summary { justify-content: space-between; margin-top: .5rem; font-size: 1.25rem; color: inherit; background: none; }
+.publicar[open] > summary::after { content: "Agora não"; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: .2em; }
+.publicar ul { margin: 0; padding-left: 1.2rem; }
+.publicar li { margin-bottom: .4rem; }
+
+ul.produtos { list-style: none; margin: 1.5rem 0; padding: 0; }
+.produtos > li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .9rem; padding: .9rem 0; border-top: 1px solid var(--linha); scroll-margin-top: 1rem; }
+.produto-foto { display: grid; grid-template: 100% / 100%; width: 6.5rem; height: 6.5rem; border-radius: .5rem; overflow: hidden; background: var(--creme); }
+.produto-ver { display: block; min-height: 2.75rem; line-height: 1.4; overflow-wrap: anywhere; text-decoration: none; }
+.produto-ver > * { display: block; }
+.produto-ver strong { font-size: 1.125rem; line-height: 1.25; }
+.produto-acoes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 1rem; margin-top: .5rem; }
+.esgotado .produto-foto img { filter: grayscale(1); opacity: .5; }
+.selo { display: inline-block; margin-left: .6rem; padding: .1rem .45rem; font-size: .875rem; color: #fff; background: var(--tinta); border-radius: .25rem; }
+
+.foto-campo { margin: 0 0 1.25rem; }
+.foto-quadro { position: relative; display: block; margin: 0; cursor: pointer; }
+.foto-imagem, .foto-parada { position: relative; display: block; overflow: hidden; background: var(--creme); border-radius: .5rem; }
+.foto-parada { width: 10rem; aspect-ratio: 1; margin-bottom: 1rem; }
+.capa .foto-imagem { aspect-ratio: 2 / 1; }
+.foto-quadro.vazia .foto-imagem { aspect-ratio: auto; height: 9rem; }
+.foto-acao { position: absolute; right: .6rem; bottom: .6rem; display: grid; place-items: center; min-height: 2.75rem; padding: .4rem .9rem; font-weight: 700; background: #fff; border: 1.5px solid var(--tinta); border-radius: .5rem; }
+.foto-quadro.vazia .foto-acao { inset: 0; margin: auto; width: max-content; height: 2.75rem; }
+.foto-quadro:has(:focus-visible) { outline: 3px solid #1d5fd1; outline-offset: 2px; }
+/* Produto e perfil: o corte quadrado e o redondo que o cliente vê, com o botão ao lado para não cobrir a foto. */
+.perfil .foto-quadro, .produto .foto-quadro:not(.vazia) { display: flex; align-items: center; gap: 1rem; }
+.produto .foto-quadro:not(.vazia) .foto-imagem { flex: none; width: 10rem; aspect-ratio: 1; }
+.perfil .foto-imagem, .perfil .vazia .foto-imagem { flex: none; width: 6rem; height: 6rem; border-radius: 50%; }
+.perfil .foto-acao, .perfil .vazia .foto-acao, .produto .foto-quadro:not(.vazia) .foto-acao { position: static; margin: 0; }
+.andamento { margin: .5rem 0 0; }
+progress { width: 6rem; height: .6rem; accent-color: var(--tinta); vertical-align: middle; }
+
+@media (min-width: 60rem) {
+  /* Só o painel com loja tem lista e lateral para pôr lado a lado. */
+  main.painel, body:has(main.painel) .topo > div, body:has(main.painel) .rodape { max-width: 62rem; }
+  /* Esquerda: nome e produtos. Direita: situação, IAs e conta. O aceite dos termos, quando existe, ocupa a primeira linha. */
+  main.painel { display: grid; grid-template: auto auto auto 1fr / 1fr 21rem; gap: 0 3.5rem; align-items: start; }
+  .painel .painel-topo { display: contents; }
+  .painel-topo > section { grid-area: 1 / 1 / auto / -1; }
+  .painel .loja-nome { grid-area: 2 / 1; }
+  .painel .situacao { grid-area: 2 / 2 / span 2; margin-top: 1rem; }
+  .painel-produtos { grid-area: 3 / 1 / span 2; }
+  .painel-lado { grid-area: 4 / 2; }
+}

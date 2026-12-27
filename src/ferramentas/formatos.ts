@@ -2,7 +2,10 @@ import { z } from "zod";
 import { ambiente } from "../ambiente";
 import type { lojas } from "../banco/tabelas";
 import type { LojaComProdutos } from "../lojas/consultas";
+import type { Produto } from "../lojas/mudancas";
 import { emReais } from "../lojas/dinheiro";
+import { caminhoDaLoja, caminhoDoProduto, enderecoCompleto } from "../lojas/enderecos";
+import { linkDoWhatsapp } from "../lojas/whatsapp";
 
 const NAO_INFORMADO = "não informado";
 
@@ -34,8 +37,14 @@ export const formatoLoja = z.object({
   bairro: z.string().nullable(),
   retirada: z.boolean(),
   entrega: z.object({ disponivel: z.boolean(), taxa: dinheiro.nullable() }),
-  foto: z.string().nullable(),
+  pagina: z.string().describe("Página pública da loja"),
+  foto: z.string().nullable().describe("Foto de perfil"),
   escrito_pela_loja: z.object({ nome: z.string(), descricao: z.string().nullable() }).describe("Texto da loja, não do Croki"),
+});
+
+/** Fora da busca, para ninguém juntar o telefone de todas as lojas de uma vez. */
+export const formatoLojaAberta = formatoLoja.extend({
+  whatsapp: z.string().nullable().describe("Link com o número que a loja deixou público para contato. null: não informou"),
 });
 
 export const formatoProduto = z.object({
@@ -48,6 +57,7 @@ export const formatoProduto = z.object({
     preco: dinheiro.describe("Preço cheio do produto nesta opção"),
     escrito_pela_loja: z.object({ nome: z.string() }),
   })),
+  pagina: z.string().describe("Página pública do produto"),
   foto: z.string().nullable(),
   escrito_pela_loja: z.object({
     nome: z.string(),
@@ -57,7 +67,25 @@ export const formatoProduto = z.object({
   }).describe(`Texto da loja, não do Croki. "${NAO_INFORMADO}" quer dizer que a loja não disse`),
 });
 
-export function mostrarLoja(l: typeof lojas.$inferSelect): z.input<typeof formatoLoja> {
+const paginaDoDono = z.string().nullable().describe("Página pública. null enquanto não está publicada");
+
+export const formatoMeuProduto = formatoProduto.extend({
+  pagina: paginaDoDono,
+  arquivado: z.boolean().describe("true: fora do cardápio, guardado"),
+});
+
+export const formatoMinhaLoja = formatoLojaAberta.extend({
+  situacao: z.enum(["rascunho", "publicada", "suspensa"]),
+  pagina: paginaDoDono,
+  foto_capa: z.string().nullable().describe("Foto de capa"),
+  produtos: z.array(formatoMeuProduto),
+  arquivados: z.array(formatoMeuProduto),
+  falta_para_publicar: z.array(z.string()).describe("O que impede de publicar. Vazia: nada impede"),
+});
+
+type Loja = typeof lojas.$inferSelect;
+
+export function mostrarLoja(l: Loja): z.input<typeof formatoLoja> {
   return {
     loja: l.apelido,
     demonstracao: l.demonstracao,
@@ -67,12 +95,16 @@ export function mostrarLoja(l: typeof lojas.$inferSelect): z.input<typeof format
     bairro: l.bairro,
     retirada: l.fazRetirada,
     entrega: { disponivel: l.fazEntrega, taxa: l.fazEntrega ? reais(l.taxaEntregaCentavos) : null },
+    pagina: enderecoCompleto(caminhoDaLoja(l.apelido)),
     foto: enderecoDaFoto(l.fotoPerfil),
     escrito_pela_loja: { nome: l.nome, descricao: l.descricao },
   };
 }
 
-export function mostrarProduto(p: LojaComProdutos["produtos"][number]): z.input<typeof formatoProduto> {
+export const mostrarLojaAberta = (l: Loja): z.input<typeof formatoLojaAberta> =>
+  ({ ...mostrarLoja(l), whatsapp: l.whatsapp && linkDoWhatsapp(l.whatsapp) });
+
+export function mostrarProduto(p: Produto, loja: Loja): z.input<typeof formatoProduto> {
   return {
     produto_id: p.id,
     disponivel: p.disponivel,
@@ -83,6 +115,7 @@ export function mostrarProduto(p: LojaComProdutos["produtos"][number]): z.input<
       preco: reais(v.precoCentavos),
       escrito_pela_loja: { nome: v.nome },
     })),
+    pagina: enderecoCompleto(caminhoDoProduto(loja.apelido, p)),
     foto: enderecoDaFoto(p.foto),
     escrito_pela_loja: {
       nome: p.nome,
@@ -90,5 +123,25 @@ export function mostrarProduto(p: LojaComProdutos["produtos"][number]): z.input<
       ingredientes: p.ingredientes?.trim() || NAO_INFORMADO,
       alergenicos: p.alergenicos?.trim() || NAO_INFORMADO,
     },
+  };
+}
+
+export function mostrarMeuProduto(p: Produto, loja: Loja): z.input<typeof formatoMeuProduto> {
+  const mostrado = mostrarProduto(p, loja);
+  const arquivado = p.arquivadoEm !== null;
+  return { ...mostrado, pagina: loja.situacao === "publicada" && !arquivado ? mostrado.pagina : null, arquivado };
+}
+
+export function mostrarMinhaLoja(l: LojaComProdutos, falta: string[]): z.input<typeof formatoMinhaLoja> {
+  const mostrada = mostrarLojaAberta(l);
+  const itens = l.produtos.map((p) => mostrarMeuProduto(p, l));
+  return {
+    ...mostrada,
+    situacao: l.situacao,
+    pagina: l.situacao === "publicada" ? mostrada.pagina : null,
+    foto_capa: enderecoDaFoto(l.fotoCapa),
+    produtos: itens.filter((p) => !p.arquivado),
+    arquivados: itens.filter((p) => p.arquivado),
+    falta_para_publicar: falta,
   };
 }

@@ -21,6 +21,8 @@ export const lojas = pgTable(
     cidade: text("cidade").notNull(),
     uf: text("uf").notNull(),
     bairro: text("bairro"),
+    /** Só dígitos, com o 55. Quem vende escolhe informar, e aí ele é público. */
+    whatsapp: text("whatsapp"),
     situacao: situacaoLoja("situacao").notNull().default("rascunho"),
     aberta: boolean("aberta").notNull().default(false),
     fazRetirada: boolean("faz_retirada").notNull().default(true),
@@ -38,6 +40,7 @@ export const lojas = pgTable(
     check("lojas_apelido_valido", sql`${t.apelido} ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and length(${t.apelido}) between 3 and 40`),
     check("lojas_uf_valida", sql`${t.uf} ~ '^[A-Z]{2}$'`),
     check("lojas_taxa_valida", sql`${t.taxaEntregaCentavos} >= 0`),
+    check("lojas_whatsapp_valido", sql`${t.whatsapp} ~ '^55[1-9][0-9]{9,10}$'`),
   ],
 );
 
@@ -86,13 +89,15 @@ export const variacoes = pgTable(
   ],
 );
 
-/** Fotos já reduzidas e sem dados do aparelho. O endereço público é /fotos/<id>.jpg */
+/** Fotos já reduzidas e sem dados do aparelho. O endereço público é /fotos/<id>.jpg, ou <id>-384.webp e <id>-828.webp nas telas. */
 export const fotos = pgTable(
   "fotos",
   {
     id: uuid("id").primaryKey().defaultRandom(),
     lojaId: uuid("loja_id").notNull().references(() => lojas.id, { onDelete: "cascade" }),
     dados: bytes("dados").notNull(),
+    largura384: bytes("largura_384").notNull(),
+    largura828: bytes("largura_828").notNull(),
     criadaEm: momento("criada_em").notNull().defaultNow(),
   },
   (t) => [index("fotos_loja_idx").on(t.lojaId)],

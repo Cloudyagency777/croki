@@ -9,6 +9,10 @@ export type Ferramenta<E extends z.ZodObject = z.ZodObject, S extends z.ZodObjec
   /** Factual: diz o que faz. Sem instruções para a IA. */
   descricao: string;
   tipo: Tipo;
+  /** Repetir com os mesmos dados dá o mesmo resultado. */
+  repetivel?: boolean;
+  /** Fala com endereços de fora do Croki. */
+  externa?: boolean;
   entrada: E;
   saida: S;
   executar: (entrada: z.output<E>, contexto: C) => Promise<z.input<S>>;

@@ -32,15 +32,15 @@ export function FormularioAutorizar({ permissoes }: { permissoes: string[] }) {
         {podeLer && (
           <label className="opcao">
             <input type="radio" name="nivel" checked={nivel === "leitura"} onChange={() => setNivel("leitura")} />
-            <span><strong>Só ver</strong>Lê sua loja, produtos e pedidos. Não muda nada.</span>
+            <span><strong>Só ver</strong>Lê sua loja e seus produtos, mesmo antes de publicar. Não muda nada.</span>
           </label>
         )}
         {podeEscrever && (
           <label className="opcao">
             <input type="radio" name="nivel" checked={nivel === "completo"} onChange={() => setNivel("completo")} />
             <span>
-              <strong>Ver e mudar</strong>Também cria e edita produtos, muda preços, publica a loja, atualiza e cancela
-              pedidos e faz reembolsos.
+              <strong>Ver e mudar</strong>Também monta a loja, cria e edita produtos, muda preços e fotos, abre, fecha,
+              publica e tira a loja do ar.
             </span>
           </label>
         )}

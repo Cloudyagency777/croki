@@ -2,7 +2,7 @@ import { z } from "zod";
 import { buscarLojas, LIMITE_BUSCA, verCardapio } from "../lojas/consultas";
 import { ErroParaPessoa } from "../erros";
 import { ferramenta } from "./definir";
-import { formatoLoja, formatoProduto, mostrarLoja, mostrarProduto } from "./formatos";
+import { formatoLoja, formatoLojaAberta, formatoProduto, mostrarLoja, mostrarLojaAberta, mostrarProduto } from "./formatos";
 
 const definir = ferramenta<undefined>();
 
@@ -33,15 +33,15 @@ export const ferramentasCliente = [
     nome: "ver_cardapio",
     titulo: "Ver cardápio",
     descricao:
-      "Mostra uma loja e seus produtos: preço, opções, foto, se está esgotado, ingredientes e alergênicos informados pela loja. " +
+      "Mostra uma loja e seus produtos: preço, opções, foto, se está esgotado, ingredientes e alergênicos informados pela loja, e o WhatsApp dela quando ela deixou público. " +
       "Não reserva nem compra nada.",
     tipo: "leitura",
     entrada: z.object({ loja: z.string().trim().toLowerCase().min(3).max(40).describe("Apelido da loja, como em buscar_lojas") }),
-    saida: z.object({ loja: formatoLoja, produtos: z.array(formatoProduto) }),
+    saida: z.object({ loja: formatoLojaAberta, produtos: z.array(formatoProduto) }),
     async executar({ loja }) {
       const achada = await verCardapio(loja);
       if (!achada) throw new ErroParaPessoa("Não achei uma loja publicada com esse apelido.");
-      return { loja: mostrarLoja(achada), produtos: achada.produtos.map(mostrarProduto) };
+      return { loja: mostrarLojaAberta(achada), produtos: achada.produtos.map((p) => mostrarProduto(p, achada)) };
     },
   }),
 ];

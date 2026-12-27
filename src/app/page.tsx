@@ -9,7 +9,8 @@ export default function Inicio() {
         status, e uma IA da sua escolha para mudar preço e marcar o que acabou.
       </p>
       <p className="aviso">
-        O Croki está em construção. Já dá para criar a conta, mas ainda não dá para montar a loja nem vender.
+        O Croki está em construção. Já dá para montar e publicar sua loja, com um link só. Ainda não dá para pedir nem
+        pagar por aqui.
       </p>
       <Link className="botao" href="/criar-conta">Criar conta</Link>
       <Link className="botao leve" href="/entrar">Já tenho conta</Link>
