@@ -35,7 +35,9 @@ Conectar a conta de recebimento e excluir a loja ficam só na página segura.
 - [ ] 2. Primeiro contato com o Muse: loja de demonstração e 3 ferramentas. Descobrir como ele envia fotos, faz login e mostra o Pix.
   - Feito: loja `pipoca-demonstracao`, `buscar_lojas` e `ver_cardapio` em `/mcp`, `ver_loja` em `/mcp/loja`. Documentação em `docs/FERRAMENTAS.md`.
   - Muse, 27/12/2026: o conector Croki foi criado como personalizado, pela conversa, sem login e sem análise da Meta. Leu as 2 ferramentas, reconheceu como leitura, avisou que a loja é de teste, marcou a coxinha como esgotada e mostrou "a partir de" no produto com opções. O Muse diz que o conector também vale no WhatsApp e no computador (não conferido).
-  - Falta: ver se as fotos aparecem na conversa e ligar o Croki Loja (login). Foto enviada e Pix só dá para testar quando existirem as ferramentas (etapas 3 e 5).
+  - Fotos no Muse: o endereço direto do JPG vira um cartão com o nome do site e do produto, sem a imagem. A testar na etapa 4: mandar o link de uma página com imagem de prévia (`og:image`), que também serve para o status do WhatsApp.
+  - Login no Muse: ele leu a descrição do Croki Loja e pediu só `loja:ler`, porque é o que a resposta 401 anuncia. Na etapa 3, anunciar também `offline_access` (sem ele, o login vence em 1 hora) e `loja:escrever`; quem escolhe o nível continua sendo a pessoa, na página do Croki.
+  - Falta: concluir o login do Croki Loja pelo Muse. Foto enviada e Pix só dá para testar quando existirem as ferramentas (etapas 3 e 5).
 - [ ] 3. Vendedora completa: ferramentas e tela no celular.
 - [ ] 4. Vitrine: página da loja, `llms.txt` e OpenAPI.
 - [ ] 5. Compra de teste no Muse, sem cobrança real (tabelas de venda entram aqui).
