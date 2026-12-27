@@ -15,6 +15,7 @@ Plano aprovado em 27/12/2026: `docs/PLANO.md`, que também marca em que etapa es
 - No Hostinger o comando de build é `npm run publicar`: cria ou atualiza as tabelas e depois compila.
 - Produção: https://croki.cloudagency.com.br. Todo envio para o ramo `claude/confident-cerf-n61tr7` publica sozinho, inclusive mudança de tabela. Testar antes de enviar.
 - Mudou `src/login/index.ts`: `npm run banco:login`. Mudou tabela: `npm run banco:gerar`.
+- Ferramenta de IA: definir em `src/ferramentas/`, regra de negócio em `src/lojas/`, documentar em `docs/FERRAMENTAS.md` (um teste confere). A classificação `tipo` gera a marcação do MCP.
 - Um acesso já dado a uma IA só vence em 1 hora. Por isso todo conector confere `permissoesAtuais` a cada chamada.
 
 ## Ideia central

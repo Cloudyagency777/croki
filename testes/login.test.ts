@@ -1,4 +1,3 @@
-import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { decodeJwt } from "jose";
 import { afterAll, describe, expect, it } from "vitest";
 import { pool } from "@/banco";
@@ -6,67 +5,9 @@ import { VERSAO_TERMOS } from "@/legal";
 import { auth, RECURSO_LOJA } from "@/login";
 import { desconectarIA, listarIAs, permissoesAtuais } from "@/login/ias-conectadas";
 import { CONTINUAR, ESCREVER, LER, permissoesConcedidas } from "@/login/permissoes";
+import { chamar, conectar, criarConta, registrarIA, RETORNO, trocar } from "./ajudantes";
 
-const BASE = "http://localhost:3000/api/auth";
-const RETORNO = "https://ia.exemplo.com/retorno";
 afterAll(() => pool.end());
-
-function chamar(caminho: string, corpo?: unknown, cookie = "") {
-  return auth.handler(
-    new Request(caminho.startsWith("http") ? caminho : BASE + caminho, {
-      method: corpo ? "POST" : "GET",
-      headers: { origin: "http://localhost:3000", cookie, ...(corpo ? { "content-type": "application/json" } : {}) },
-      body: corpo ? JSON.stringify(corpo) : undefined,
-    }),
-  );
-}
-
-async function criarConta(extra: object = { termosVersao: VERSAO_TERMOS }) {
-  const resposta = await chamar("/sign-up/email", {
-    name: "Teste", email: `${randomUUID()}@exemplo.com`, password: "senha-de-teste-1", ...extra,
-  });
-  const cookie = resposta.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
-  return { resposta, cookie, usuario: (await resposta.json()).user };
-}
-
-async function registrarIA(retorno = RETORNO) {
-  const resposta = await chamar("/oauth2/register", {
-    client_name: "IA de Teste", redirect_uris: [retorno], token_endpoint_auth_method: "none",
-  });
-  return { status: resposta.status, dados: await resposta.json() };
-}
-
-function trocar(campos: Record<string, string>) {
-  return auth.handler(new Request(`${BASE}/oauth2/token`, {
-    method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams(campos),
-  }));
-}
-
-/** Faz o caminho completo que uma IA faz e devolve o que ela recebe. */
-async function conectar(cookie: string, permitidas: string, aceitar = true) {
-  const { dados: ia } = await registrarIA();
-  const verificador = randomBytes(32).toString("base64url");
-  const pedido = new URLSearchParams({
-    response_type: "code", client_id: ia.client_id, redirect_uri: RETORNO, state: "abc", resource: RECURSO_LOJA,
-    scope: [CONTINUAR, LER, ESCREVER].join(" "), code_challenge_method: "S256",
-    code_challenge: createHash("sha256").update(verificador).digest("base64url"),
-  });
-  const ida = await chamar(`/oauth2/authorize?${pedido}`, undefined, cookie);
-  const pagina = new URL(ida.headers.get("location")!, "http://localhost:3000");
-  expect(pagina.pathname).toBe("/autorizar");
-  const decisao = await chamar("/oauth2/consent", {
-    accept: aceitar, scope: permitidas, oauth_query: pagina.search.slice(1),
-  }, cookie);
-  const volta = new URL((await decisao.json()).url);
-  const codigo = volta.searchParams.get("code") ?? "";
-  const campos = {
-    grant_type: "authorization_code", code: codigo, client_id: ia.client_id, redirect_uri: RETORNO,
-    code_verifier: verificador, resource: RECURSO_LOJA,
-  };
-  return { ia, volta, campos };
-}
 
 describe("conta", () => {
   it("recusa conta sem aceite da versão atual dos termos", async () => {

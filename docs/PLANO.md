@@ -33,6 +33,8 @@ Conectar a conta de recebimento e excluir a loja ficam só na página segura.
 
 - [x] 1. Base: projeto, tabelas de acesso e de loja, login, autorização de IA. No ar em https://croki.cloudagency.com.br desde 27/12/2026.
 - [ ] 2. Primeiro contato com o Muse: loja de demonstração e 3 ferramentas. Descobrir como ele envia fotos, faz login e mostra o Pix.
+  - Feito: loja `pipoca-demonstracao`, `buscar_lojas` e `ver_cardapio` em `/mcp`, `ver_loja` em `/mcp/loja`. Documentação em `docs/FERRAMENTAS.md`.
+  - Falta: ligar os dois conectores no Muse e anotar aqui o que ele mostrou. Foto enviada e Pix só dá para testar quando existirem as ferramentas (etapas 3 e 5).
 - [ ] 3. Vendedora completa: ferramentas e tela no celular.
 - [ ] 4. Vitrine: página da loja, `llms.txt` e OpenAPI.
 - [ ] 5. Compra de teste no Muse, sem cobrança real (tabelas de venda entram aqui).
@@ -41,6 +43,7 @@ Conectar a conta de recebimento e excluir a loja ficam só na página segura.
 
 ## Antes de abrir ao público
 
+- Limite de chamadas por minuto nos conectores.
 - Recuperação de senha e confirmação de e-mail (falta serviço de envio).
 - Exportação de dados e canal de atendimento da LGPD.
 - Revisão dos textos por advogado, incluindo endereço de quem vende e arrependimento em comida.
